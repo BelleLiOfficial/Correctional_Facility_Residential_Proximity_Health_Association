@@ -15,16 +15,6 @@ health_distance[, NEAR_DIST_10km := NEAR_DIST / 10000]
 AR_dt <- health_distance[StateAbbr == "AR"]
 CA_dt <- health_distance[StateAbbr == "CA"]
 
-# Check the new distribution
-cat("Arkansas distance in 10km units:\n")
-summary(AR_dt$NEAR_DIST_10km)
-cat("\nCalifornia distance in 10km units:\n")
-summary(CA_dt$NEAR_DIST_10km)
-
-# Create output directories
-dir.create(here("3-Figures"), showWarnings = FALSE)
-dir.create(here("4-Tables"), showWarnings = FALSE)
-
 # Define outcomes and labels
 outcomes <- c("GHLTH_CrudePrev", "SLEEP_CrudePrev", "CANCER_CrudePrev", "DEPRESSION_CrudePrev")
 labels <- c("health", "sleep", "cancer", "depression")
@@ -169,10 +159,3 @@ modelsummary(models_CA,
              ),
              notes = "Note: Distance coefficient represents the change in outcome per 10 km increase in distance to nearest jail.",
              output = here("4-Tables", "CA_regression_results.docx"))
-
-# Print summaries to console
-cat("\n=== ARKANSAS MODELS ===\n")
-lapply(models_AR, summary)
-
-cat("\n=== CALIFORNIA MODELS ===\n")
-lapply(models_CA, summary)
