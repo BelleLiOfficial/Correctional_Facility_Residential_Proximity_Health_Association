@@ -9,13 +9,15 @@ library(corrplot)  # For correlation visualization
 # Load and prepare data ----
 health_distance <- read_excel(here("1-Data-Management", "AR_CA_albert.xlsx"), sheet = 1)
 setDT(health_distance)
-health_distance[, NEAR_DIST_10km := NEAR_DIST / 10000]
+
+# Convert meters to miles
+health_distance[, NEAR_DIST_mile := NEAR_DIST * 0.000621371]
 
 AR_dt <- health_distance[StateAbbr == "AR"]
 CA_dt <- health_distance[StateAbbr == "CA"]
 
 # Define predictor variables
-predictors <- c("NEAR_DIST_10km", "ACCESS2_CrudePrev", "pct_black", "pct_hispanic", 
+predictors <- c("NEAR_DIST_mile", "ACCESS2_CrudePrev", "pct_black", "pct_hispanic", 
                 "unemployment_rate", "pct_bachelors", "median_hh_income")
 
 # 1. Correlation matrices ----

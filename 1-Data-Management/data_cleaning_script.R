@@ -77,11 +77,11 @@ final_census_dt <- dt_wide[, .(GEOID, NAME,
                         pct_bachelors, pct_graduate,
                         median_hh_income)]
 
-# Clean the ubranicity data and join it to the census data ----
+# Clean the ubranicity data and join it to the census data -----
 library(here)
 
 # Load the .rda file
-load(here("ICPSR_urbannicity_2010_tract.rda"))
+load(here("1-Data-Management","ICPSR_urbannicity_2010_tract.rda"))
 
 # Check what loaded
 ls()
@@ -91,13 +91,13 @@ saveRDS(da38606.0001, here("urban_tract_2010.rds"))
 urban_tract_2010 <- readRDS(here("urban_tract_2010.rds"))
 setDT(urban_tract_2010)
 
-# Join the urbanicity tavle to the census table
+# Join the urbanicity table to the census table
 joined_dt <- final_census_dt[urban_tract_2010, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
 
-# Join the covariates to the PLACE health data
-health_dt <- fread(here("PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2021_release_20260121.csv"))
+# Join the covariates to the PLACE health data -----
+health_dt <- fread(here("1-Data-Management","PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2021_release_20260121.csv"))
 
-# Add a "0" in front og the TractFIPS column
+# Add a "0" in front of the TractFIPS column
 class(health_dt$TractFIPS)
 
 # Tract codes need to be 11 digits
@@ -120,5 +120,5 @@ final_dt[, `:=`(X = as.numeric(X),
                 Y = as.numeric(Y))]
 
 # Save the final data
-fwrite(final_dt, here("health_census_urban_tract_ar_ca_data.csv"))
+fwrite(final_dt, here("1-Data-Management","health_census_urban_tract_ar_ca_data.csv"))
 
