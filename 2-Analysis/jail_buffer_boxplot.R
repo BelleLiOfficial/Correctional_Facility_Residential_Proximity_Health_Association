@@ -4,7 +4,7 @@ library(ggplot2)
 library(modelsummary)
 
 # Load and split data ----
-CA_health_buffer <- read.csv(here("1-Data-Management", "CA_buffer_quartermile_covariates.csv"))
+CA_health_buffer <- read.csv(here("1-Data-Management","1-Dataset", "CA_health_jail_buffer_quartermile_covariates.csv"))
 setDT(CA_health_buffer)
 
 # Collapse urbanicity categories into just urban/rural
@@ -64,7 +64,7 @@ for(i in seq_along(outcomes)) {
 # Save regression tables ----
 # California models
 modelsummary(models_CA,
-             title = "California: Distance to Jail and Health Outcomes",
+             title = "California: Distance to Jail and Poor/Fair Health Outcomes",
              stars = TRUE,
              fmt = 3,
              coef_rename = c(
@@ -72,7 +72,8 @@ modelsummary(models_CA,
                "ACCESS2_CrudePrev" = "Limited Healthcare Access",
                "pct_black" = "% Black",
                "unemployment_rate" = "Unemployment Rate",
-               "median_hh_income" = "Median Household Income (10k)"
+               "median_hh_income" = "Median Household Income (10k)",
+               "urban_binaryurban" = "Urban"
              ),
              output = here("4-Tables", "CA_regression_results_buffer.docx"))
 

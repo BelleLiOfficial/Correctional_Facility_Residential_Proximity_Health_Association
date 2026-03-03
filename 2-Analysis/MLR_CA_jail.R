@@ -4,7 +4,7 @@ library(ggplot2)
 library(modelsummary)
 
 # Load and split data ----
-health_distance <- read.csv(here("1-Data-Management", "AR_CA(with more ubranicity catagories).csv"))
+health_distance <- read.csv(here("1-Data-Management", "1-Dataset", "AR_CA(with more ubranicity catagories).csv"))
 setDT(health_distance)
 
 # Convert meters to 10-kilometer units 

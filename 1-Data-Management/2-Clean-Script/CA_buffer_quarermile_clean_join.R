@@ -102,3 +102,6 @@ CA_buffer_quartermile <- CA_Quarter_Mile[covariate_dt, on = .(TractFIPS = GEOID)
 
 # Create a Near_Jail variable in CA_buffer_quartermile
 CA_buffer_quartermile[, Near_Jail := as.integer(Join_Count != 0)]
+
+# Save the final data
+fwrite(CA_buffer_quartermile, here("1-Data-Management","CA_buffer_quartermile_covariates.csv"))
