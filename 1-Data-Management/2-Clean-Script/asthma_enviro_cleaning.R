@@ -4,12 +4,12 @@ CalEnviroScreen <- read_excel("1-Data-Management/1-Dataset/ CalEnviroScreen 4.0.
 setDT(CalEnviroScreen)
 
 # Select only GEOID and Asthma
-asthma_ed_visit <- CalEnviroScreen[, .(`Census Tract`, Asthma, Ozone, PM2.5)]
+asthma_ed_visit <- CalEnviroScreen[, .(`Census Tract`, Asthma, `Diesel PM`, Ozone, PM2.5)]
 
 # Rename columns
 setnames(asthma_ed_visit, 
-         old = c("Census Tract", "Asthma", "Ozone", "PM2.5"), 
-         new = c("GEOID", "asthma_ed_visit", "ozone", "pm2.5"))
+         old = c("Census Tract", "Asthma", "Diesel PM", "Ozone", "PM2.5"), 
+         new = c("GEOID", "asthma_ed_visit", "dieselpm", "ozone", "pm2.5"))
 
 # Convert GEOID to character first
 asthma_ed_visit[, GEOID := as.character(GEOID)]

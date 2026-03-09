@@ -1,124 +1,82 @@
-# Getting AR adn CA's census data from ACS 2015-2019 ----
-
+# Getting CA census data from ACS 2015-2019
 library(tidycensus)
 library(data.table)
+library(here)
 
-# Set Census API key
 census_api_key("4993dd94df7c543110db9cd61d73e8b7eb53116e", overwrite=TRUE, install = TRUE)
+vars_2019 <- load_variables(2019, "acs5", cache = TRUE)
 
 # Define variables
-vars_needed <- c(
-  # Race/ethnicity (for percentages)
+# Fetch B tables
+vars_b <- c(
   total_pop = "B02001_001",
+  household_pop = "B25008_001",
   black_pop = "B02001_003",
-  hispanic_pop = "B03003_003",
-  
-  # Unemployment rate
   labor_force = "B23025_002",
   unemployed = "B23025_005",
+  median_hh_income = "B19013_001",
   
-  # Educational attainment (population 25+)
-  total_25plus = "B15003_001",
-  less_than_hs = "B15003_002",  # You'll need to sum B15003_002:016
-  hs_grad = "B15003_017",
-  some_college = "B15003_018",  # You'll need to sum B15003_018:021
-  bachelors = "B15003_022",
-  graduate = "B15003_023",      # You'll need to sum B15003_023:025
-  
-  # Income
-  median_hh_income = "B19013_001"
+  # Health insurance
+  total_for_insurance = "B27001_001",  # Total civilian noninstitutionalized population
+  # Males - no insurance by age group
+  m_unins_u6 = "B27001_005",
+  m_unins_6_18 = "B27001_008",
+  m_unins_19_25 = "B27001_011",
+  m_unins_26_34 = "B27001_014",
+  m_unins_35_44 = "B27001_017",
+  m_unins_45_54 = "B27001_020",
+  m_unins_55_64 = "B27001_023",
+  m_unins_65_74 = "B27001_026",
+  m_unins_75plus = "B27001_029",
+  # Females - no insurance by age group
+  f_unins_u6 = "B27001_033",
+  f_unins_6_18 = "B27001_036",
+  f_unins_19_25 = "B27001_039",
+  f_unins_26_34 = "B27001_042",
+  f_unins_35_44 = "B27001_045",
+  f_unins_45_54 = "B27001_048",
+  f_unins_55_64 = "B27001_051",
+  f_unins_65_74 = "B27001_054",
+  f_unins_75plus = "B27001_057"
 )
 
-# Get data for CA and AR
-ca_data <- get_acs(
+ca_data_b <- get_acs(
   geography = "tract",
-  variables = vars_needed,
+  variables = vars_b,
   state = "CA",
   year = 2019,
   survey = "acs5"
 )
 
-ar_data <- get_acs(
-  geography = "tract",
-  variables = vars_needed,
-  state = "AR",
-  year = 2019,
-  survey = "acs5"
-)
+# Reshape
+dt_wide <- dcast(setDT(ca_data_b), GEOID + NAME ~ variable, value.var = "estimate")
 
-# Combine and convert to data.table
-dt <- rbindlist(list(ca_data, ar_data))
-
-# Reshape to wide format
-dt_wide <- dcast(dt, GEOID + NAME ~ variable, value.var = "estimate")
-
-# Calculate percentages and rates
+# Calculate percentages
 dt_wide[, `:=`(
-  # Calculate percentages
-  pct_black = (black_pop / total_pop) * 100,
-  pct_hispanic = (hispanic_pop / total_pop) * 100,
+  # Sum all uninsured across age/sex
+  total_uninsured = m_unins_u6 + m_unins_6_18 + m_unins_19_25 + m_unins_26_34 + 
+    m_unins_35_44 + m_unins_45_54 + m_unins_55_64 + m_unins_65_74 + m_unins_75plus +
+    f_unins_u6 + f_unins_6_18 + f_unins_19_25 + f_unins_26_34 + 
+    f_unins_35_44 + f_unins_45_54 + f_unins_55_64 + f_unins_65_74 + f_unins_75plus,
   
-  # Calculate unemployment rate
-  unemployment_rate = (unemployed / labor_force) * 100,
-  
-  # Calculate education percentages (of population 25+)
-  pct_less_than_hs = (less_than_hs / total_25plus) * 100,
-  pct_hs_grad = (hs_grad / total_25plus) * 100,
-  pct_some_college = (some_college / total_25plus) * 100,
-  pct_bachelors = (bachelors / total_25plus) * 100,
-  pct_graduate = (graduate / total_25plus) * 100
+  pct_black = (black_pop / household_pop) * 100,
+  unemployment_rate = (unemployed / labor_force) * 100
 )]
 
+# Calculate percent uninsured
+dt_wide[, pct_uninsured := (total_uninsured / total_for_insurance) * 100]
+
+# Check results
+head(dt_wide[, .(GEOID, total_for_insurance, total_uninsured, pct_uninsured)])
+
 # Select final columns
-final_census_dt <- dt_wide[, .(GEOID, NAME, 
-                        pct_black, pct_hispanic, 
-                        unemployment_rate,
-                        pct_less_than_hs, pct_hs_grad, pct_some_college, 
-                        pct_bachelors, pct_graduate,
-                        median_hh_income)]
+final_census_dt <- dt_wide[, .(GEOID, NAME, total_pop, pct_black, unemployment_rate,
+                               median_hh_income, pct_uninsured)]
+# Join urbanicity data
+load(here("1-Data-Management", "1-Dataset","ICPSR_urbannicity_2010_tract.rda"))
+urban_tract_2010 <- setDT(da38606.0001)
+urbannicity <- urban_tract_2010 [, .(RUCA_PRIMARY_2010, TRACT_FIPS10)]
+joined_dt <- final_census_dt[urbannicity, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
 
-# Clean the ubranicity data and join it to the census data -----
-library(here)
-
-# Load the .rda file
-load(here("1-Data-Management","ICPSR_urbannicity_2010_tract.rda"))
-
-# Check what loaded
-ls()
-
-# Save as .rds with clean name
-saveRDS(da38606.0001, here("urban_tract_2010.rds"))
-urban_tract_2010 <- readRDS(here("urban_tract_2010.rds"))
-setDT(urban_tract_2010)
-
-# Join the urbanicity table to the census table
-joined_dt <- final_census_dt[urban_tract_2010, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
-
-# Join the covariates to the PLACE health data -----
-health_dt <- fread(here("1-Data-Management","PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2021_release_20260121.csv"))
-
-# Add a "0" in front of the TractFIPS column
-class(health_dt$TractFIPS)
-
-# Tract codes need to be 11 digits
-health_dt[, GEOID := sprintf("%011.0f", as.numeric(TractFIPS))]
-
-# Join the data tables together
-final_dt <- joined_dt[health_dt, on = .(GEOID), nomatch = NULL]
-
-# Reorganize the Geolocation for X and Y to Point in ArcGIS -----
-
-# Split and extract the numbers
-final_dt[, c("X", "Y") := tstrsplit(Geolocation, " ", keep = 2:3)]
-
-# Remove the parentheses
-final_dt[, X := gsub("\\(|\\)", "", X)]
-final_dt[, Y := gsub("\\(|\\)", "", Y)]
-
-# Convert to numeric
-final_dt[, `:=`(X = as.numeric(X),
-                Y = as.numeric(Y))]
-
-# Save the final data
-fwrite(final_dt, here("1-Data-Management","health_census_urban_tract_ar_ca_data.csv"))
-
+# Save final data
+fwrite(joined_dt, here("1-Data-Management","CA_SES_covariate.csv"))
