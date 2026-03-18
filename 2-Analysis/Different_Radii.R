@@ -1,4 +1,5 @@
 library(readr)
+library(readxl)
 library(data.table)
 
 # Data Cleaning----
@@ -159,8 +160,9 @@ for (radius in jail_radii) {
   
   modelsummary(
     models,
-    fmt       = fmt_normal,
-    stars     = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+    fmt       = 5,
+    stars     = FALSE,
+    statistic = c("std.error", "p.value"),
     coef_map  = c(
       "near_jail_half"     = "Near Jail (0.5 mi)",
       "near_jail_one"      = "Near Jail (1 mi)",
@@ -211,7 +213,8 @@ for (radius in jail_radii) {
   modelsummary(
     models,
     fmt       = fmt_normal,
-    stars     = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+    stars     = FALSE,
+    statistic = c("std.error", "p.value"),
     coef_map  = c(
       "near_jail_half"     = "Near Jail (0.5 mi)",
       "near_jail_one"      = "Near Jail (1 mi)",
@@ -256,8 +259,9 @@ for (radius in prison_radii) {
   
   modelsummary(
     models,
-    fmt       = fmt_normal,
-    stars     = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+    fmt       = 5,
+    stars     = FALSE,
+    statistic = c("std.error", "p.value"),
     coef_map  = c(
       "near_prison_half"     = "Near Prison (0.5 mi)",
       "near_prison_one"      = "Near Prison (1 mi)",
@@ -308,7 +312,8 @@ for (radius in prison_radii) {
   modelsummary(
     models,
     fmt       = fmt_normal,
-    stars     = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+    stars     = FALSE,
+    statistic = c("std.error", "p.value"),
     coef_map  = c(
       "near_prison_half"     = "Near Prison (0.5 mi)",
       "near_prison_one"      = "Near Prison (1 mi)",
@@ -361,7 +366,8 @@ for (radius in prison_radii) {
   modelsummary(
     models,
     fmt       = fmt_normal,
-    stars     = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+    stars     = FALSE,
+    statistic = c("std.error", "p.value"),
     coef_map  = c(
       # Main effects
       "near_prison_half"     = "Near Prison (0.5 mi)",
