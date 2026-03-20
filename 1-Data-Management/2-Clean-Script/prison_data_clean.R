@@ -54,5 +54,7 @@ prison_confinement[MO_TN_address_corrected, on = .(V005), V006 :=  i.V006]
 # Select only CA MO TN data
 confinement_CA_MO_TN_address_corrected <- prison_confinement[V008 == "CA"|V008 == "MO"|V008 == "TN"]
 
+confinement_CA_MO_TN_address_corrected[V008 == "CA", .N]
+
 # Save as csv file
 write.csv(confinement_CA_MO_TN_address_corrected, here("1-Data-Management","1-Dataset", "confinement_CA_MO_TN_address_corrected.csv"), row.names = FALSE)

@@ -10,7 +10,6 @@ vars_2019 <- load_variables(2019, "acs5", cache = TRUE)
 # Fetch B tables
 vars_b <- c(
   total_pop = "B02001_001",
-  household_pop = "B25008_001",
   black_pop = "B02001_003",
   labor_force = "B23025_002",
   unemployed = "B23025_005",
@@ -59,7 +58,7 @@ dt_wide[, `:=`(
     f_unins_u6 + f_unins_6_18 + f_unins_19_25 + f_unins_26_34 + 
     f_unins_35_44 + f_unins_45_54 + f_unins_55_64 + f_unins_65_74 + f_unins_75plus,
   
-  pct_black = (black_pop / household_pop) * 100,
+  pct_black = (black_pop / total_pop) * 100,
   unemployment_rate = (unemployed / labor_force) * 100
 )]
 
@@ -79,4 +78,4 @@ urbannicity <- urban_tract_2010 [, .(RUCA_PRIMARY_2010, TRACT_FIPS10)]
 joined_dt <- final_census_dt[urbannicity, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
 
 # Save final data
-fwrite(joined_dt, here("1-Data-Management","CA_SES_covariate.csv"))
+fwrite(joined_dt, here("1-Data-Management/1-Dataset/","CA_SES.csv"))

@@ -1,7 +1,7 @@
 library(readxl)
 library(data.table)
 
-states <- c("CA", "MO", "TN") 
+states <- c("CA") 
 
 for (state in states) {
   
@@ -9,7 +9,7 @@ for (state in states) {
              "prison_buffer_half", "prison_buffer_one", "prison_buffer_two")
   
   dt_list <- lapply(files, function(f) {
-    path <- sprintf("1-Data-Management/1-Dataset/%s_tract_%s_TableToExcel.xlsx", 
+    path <- sprintf("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/%s_%s_SpatialJoin_TableToExcel.xlsx", 
                     state, f)
     dt <- setDT(read_excel(path))
     
@@ -20,13 +20,13 @@ for (state in states) {
   })
   
   combined <- Reduce(function(x, y) merge(x, y, by = "GEOID", all = TRUE), dt_list)
-  fwrite(combined, sprintf("1-Data-Management/1-Dataset/%s_tracts_near_jail+prison.csv", state))
+  fwrite(combined, sprintf("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/%s_tracts_near_jail+prison.csv", state))
 }
 
 # Basic descriptive data on tract number and percentage classfied as near facilities
 
 # Read all state files and add state identifier
-states <- c("CA", "MO", "TN")
+states <- c("CA")
 combined <- rbindlist(lapply(states, function(s) {
   dt <- fread(sprintf("1-Data-Management/1-Dataset/%s_tracts_near_jail+prison.csv", s))
   dt[, state := s]  # Add state column
