@@ -2,7 +2,7 @@ library(readr)
 library(readxl)
 library(data.table)
 
-# Data Cleaning----
+#  ---- Data Merging and Cleaning ----
 # Read and convert all to data.table
 asthma_enviro         <- as.data.table(read_csv("1-Data-Management/1-Dataset/asthma_enviro.csv"))
 CA_HPSA_primary_care  <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_HPSA_primary_care.csv"))
@@ -60,7 +60,7 @@ prison_geoids <- CA_prison_tract[, GEOID]
 # Create binary indicator for prison tracts in CA_CF_final
 CA_CF_final[, prison_tract := ifelse(GEOID %in% prison_geoids, 1, 0)]
 
-# Descriptive data -----
+#  ---- Descriptive data -----
 # Get the N, population, and incarceration rate of prison tracts
 CA_CF_final[prison_tract == 1, .N]
 mean(CA_CF_final[prison_tract == 1, total_pop])
@@ -173,7 +173,7 @@ urbanicity_wide <- dcast(
 
 print(urbanicity_wide)
 
-# Table Generating------
+#  ----- Table Generating ------
 # Set metro_core as reference level
 CA_CF_final[, urban_diy := factor(urban_diy, levels = c("metro_core", "metro_commuting", "micro", "rural"))]
 
