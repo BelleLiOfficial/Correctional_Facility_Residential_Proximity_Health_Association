@@ -6,11 +6,15 @@ library(here)
 census_api_key("4993dd94df7c543110db9cd61d73e8b7eb53116e", overwrite=TRUE, install = TRUE)
 vars_2019 <- load_variables(2019, "acs5", cache = TRUE)
 
+# View the entire dictionary
+View(vars_2019)
+
 # Define variables
 # Fetch B tables
 vars_b <- c(
   total_pop = "B02001_001",
   black_pop = "B02001_003",
+  hispanic_pop = 	"B03003_003",
   labor_force = "B23025_002",
   unemployed = "B23025_005",
   median_hh_income = "B19013_001",
@@ -59,6 +63,7 @@ dt_wide[, `:=`(
     f_unins_35_44 + f_unins_45_54 + f_unins_55_64 + f_unins_65_74 + f_unins_75plus,
   
   pct_black = (black_pop / total_pop) * 100,
+  pct_hispanic = (hispanic_pop / total_pop) * 100,
   unemployment_rate = (unemployed / labor_force) * 100
 )]
 
@@ -69,7 +74,7 @@ dt_wide[, pct_uninsured := (total_uninsured / total_for_insurance) * 100]
 head(dt_wide[, .(GEOID, total_for_insurance, total_uninsured, pct_uninsured)])
 
 # Select final columns
-final_census_dt <- dt_wide[, .(GEOID, NAME, total_pop, pct_black, unemployment_rate,
+final_census_dt <- dt_wide[, .(GEOID, NAME, total_pop, pct_black, pct_hispanic, unemployment_rate,
                                median_hh_income, pct_uninsured)]
 # Join urbanicity data
 load(here("1-Data-Management", "1-Dataset","ICPSR_urbannicity_2010_tract.rda"))

@@ -1,64 +1,7 @@
+# Multiple linear regression: asthma ED visit rate and residential proximity to correctional facilities
 library(readr)
-library(readxl)
 library(data.table)
-
-#  ---- Data Merging and Cleaning ----
-# Read and convert all to data.table
-asthma_enviro         <- as.data.table(read_csv("1-Data-Management/1-Dataset/asthma_enviro.csv"))
-CA_HPSA_primary_care  <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_HPSA_primary_care.csv"))
-CA_tract_nearCF       <- as.data.table(read_csv("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_tracts_near_jail+prison.csv"))
-CA_SES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_SES.csv"))
-PLACES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2021_release_20260121.csv"))
-CA_incar_rate         <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_incarceration_rate_tract.csv"))
-
-# Get the percentage uninsured data from PLACES
-PLACES <- PLACES[, .(TractFIPS, ACCESS2_CrudePrev)]
-setnames(PLACES, old = "TractFIPS", new = "GEOID")
-
-# Merge (left join)
-CA_CF_final <- Reduce(function(x, y) merge(x, y, by.x = "GEOID", by.y = "GEOID", all.x = TRUE),
-                        list(CA_tract_nearCF, asthma_enviro, CA_HPSA_primary_care, CA_SES, PLACES, CA_incar_rate))
-
-# Replace NA with 0 in primary_care_HPSA
-CA_CF_final[is.na(primary_care_HPSA), primary_care_HPSA := 0]
-
-# Convert the unit of income to 10k dollars
-CA_CF_final[  , median_hh_income := median_hh_income / 10000]
-
-# Collapse RUCA categories into 4 urbanicity groups
-CA_CF_final[, urban_diy := fcase(
-  grepl("^\\(01\\)", RUCA_PRIMARY_2010), "metro_core",
-  grepl("^\\(02\\)|^\\(03\\)", RUCA_PRIMARY_2010), "metro_commuting",
-  grepl("^\\(04\\)|^\\(05\\)|^\\(06\\)", RUCA_PRIMARY_2010), "micro",
-  default = "rural"
-)]
-
-# Ozone: rescale to per 0.01 unit (multiply by 100)
-CA_CF_final[,   ozone_100 := ozone * 100]
-
-# Generate a file to compare the difference between ACCESS2_CrudePrev and pct_uninsured
-Uninsur <- CA_CF_final[, .(GEOID, ACCESS2_CrudePrev, pct_uninsured)]
-fwrite(Uninsur, "Uninsur_comparison_table.csv")
-
-# Clean the jail tract data and merge it to the CA_CF_final
-CA_jail_tract <- read_excel("1-Data-Management/1-Dataset/CA_tracts_contain_jails.xlsx")
-setDT(CA_jail_tract)
-
-# Extract GEOID values as a vector
-jail_geoids <- CA_jail_tract[, GEOID]
-
-# Create binary indicator for prison tracts in CA_CF_final
-CA_CF_final[, jail_tract := ifelse(GEOID %in% jail_geoids, 1, 0)]
-
-# Clean the prison tract data and merge it to the CA_CF_final
-CA_prison_tract <- read_excel("1-Data-Management/1-Dataset/CA_tracts_contain_prisons.xlsx")
-setDT(CA_prison_tract)
-
-# Extract GEOID values as a vector
-prison_geoids <- CA_prison_tract[, GEOID]
-
-# Create binary indicator for prison tracts in CA_CF_final
-CA_CF_final[, prison_tract := ifelse(GEOID %in% prison_geoids, 1, 0)]
+CA_CF_final <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_CF_MLR_ready.csv"))
 
 #  ---- Descriptive data -----
 # Get the N, population, and incarceration rate of prison tracts
@@ -174,8 +117,6 @@ urbanicity_wide <- dcast(
 print(urbanicity_wide)
 
 #  ----- Table Generating ------
-# Set metro_core as reference level
-CA_CF_final[, urban_diy := factor(urban_diy, levels = c("metro_core", "metro_commuting", "micro", "rural"))]
 
 # Define outcomes and radii
 outcomes <- c("asthma_ed_visit")
@@ -183,7 +124,7 @@ outcome_labels <- c(
 asthma_ed_visit = "Asthma ED Visits"
 )
 covariates <- "+ ACCESS2_CrudePrev + pct_black + unemployment_rate + median_hh_income +
-urban_diy + primary_care_HPSA + ozone_100 + pm2.5 + dieselpm + incarceration_rate"
+urban_diy + primary_care_HPSA + incarceration_rate + NEAR_DIST"
 
 # Custom formatting function to avoid scientific notation
 fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
@@ -227,11 +168,13 @@ for (radius in jail_radii) {
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
+      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
     ),
     gof_map   = c("nobs", "r.squared", "adj.r.squared"),
     title     = paste("Association Between Proximity to Jail and Health Outcomes —", jail_radius_labels[radius]),
-    output    = paste0("4-Tables/table_jail_", radius, ".docx")
+    output    = paste0("4-Tables/table_jail_", radius, ".docx"),
+    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
   )
   cat("Saved: 4-Tables/table_jail_", radius, ".docx\n")
 }
@@ -280,11 +223,13 @@ for (radius in jail_radii) {
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
+      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
     ),
     gof_map   = c("nobs", "r.squared", "adj.r.squared"),
     title     = paste("Association Between Proximity to Jail and Health Outcomes Excluding Tracts that Contain Jails —", jail_radius_labels[radius]),
-    output    = paste0("4-Tables/table_jail_without_jail_tracts_", radius, ".docx")
+    output    = paste0("4-Tables/table_jail_without_jail_tracts_", radius, ".docx"),
+    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
   )
   cat("Saved: 4-Tables/table_jail_", radius, ".docx\n")
 }
@@ -328,11 +273,13 @@ for (radius in prison_radii) {
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM" ,
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
+      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
     ),
     gof_map   = c("nobs", "r.squared", "adj.r.squared"),
     title     = paste("Association Between Proximity to Prison and Health Outcomes —", prison_radius_labels[radius]),
-    output    = paste0("4-Tables/table_prison_", radius, ".docx")
+    output    = paste0("4-Tables/table_prison_", radius, ".docx"),
+    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
   )
   cat("Saved: 4-Tables/table_prison_", radius, ".docx\n")
 }
@@ -381,80 +328,49 @@ for (radius in prison_radii) {
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
+      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
     ),
     gof_map   = c("nobs", "r.squared", "adj.r.squared"),
     title     = paste("Association Between Proximity to Prison and Health Outcomes Excluding Tracts that Contain Prions —", prison_radius_labels[radius]),
-    output    = paste0("4-Tables/table_prison_without_prison_tracts_", radius, ".docx")
+    output    = paste0("4-Tables/table_prison_without_prison_tracts_", radius, ".docx"),
+    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
   )
   cat("Saved: 4-Tables/table_prison_", radius, ".docx\n")
 }
 
-# ── PRISON TABLES (NO PRISON TRACTS WITH INTERACTION)──────────────────────────────────────────────
-library(modelsummary)
-library(flextable)
+# ---- Influence Diagnostics for Excluded Tracts ----
 
-covariates <- "+ ACCESS2_CrudePrev + pct_black + unemployment_rate + median_hh_income + primary_care_HPSA + ozone_100 + pm2.5 + dieselpm + incarceration_rate"
+# Create complete case dataset
+model_vars <- c("asthma_ed_visit", "near_jail_half", "ACCESS2_CrudePrev", "pct_black", 
+                "unemployment_rate", "median_hh_income", "urban_diy", 
+                "primary_care_HPSA", "ozone_100", "pm2.5", "dieselpm", 
+                "incarceration_rate", "NEAR_DIST", "GEOID")
 
-# Define prison radii and labels
-prison_radii <- c("near_prison_half", "near_prison_one", "near_prison_two")
-prison_radius_labels <- c(
-  near_prison_half   = "Within 0.5 Miles",
-  near_prison_one    = "Within 1 Mile",
-  near_prison_two    = "Within 2 Mile"
+CA_CF_complete <- CA_CF_combine[complete.cases(CA_CF_combine[, ..model_vars])]
+
+# Fit model and calculate diagnostics
+model_with_excluded <- lm(
+  asthma_ed_visit ~ near_jail_half + ACCESS2_CrudePrev + pct_black + 
+    unemployment_rate + median_hh_income + urban_diy + primary_care_HPSA + 
+    ozone_100 + pm2.5 + dieselpm + incarceration_rate + NEAR_DIST,
+  data = CA_CF_complete
 )
 
-# Exclude prison tracts from analysis
-CA_CF_analysis <- CA_CF_final[prison_tract == 0]
+CA_CF_complete[, `:=`(
+  std_resid = rstandard(model_with_excluded),
+  cooks_d = cooks.distance(model_with_excluded)
+)]
 
-# Run models for each radius
-for (radius in prison_radii) {
-  models <- lapply(outcomes, function(outcome) {
-    formula <- as.formula(paste(outcome, "~", radius,  "* urban_diy +", covariates))
-    lm(formula, data = CA_CF_analysis)  # Using filtered data
-  })
-  names(models) <- outcome_labels[outcomes]
-  
-  modelsummary(
-    models,
-    fmt       = 5,
-    stars     = TRUE,
-    statistic = c("std.error", "p.value"),
-    coef_map  = c(
-      # Main effects
-      "near_prison_half"     = "Near Prison (0.5 mi)",
-      "near_prison_one"      = "Near Prison (1 mi)",
-      "near_prison_two"      = "Near Prison (2 mi)",
-      "urban_diymetro_commuting" = "Metro Commuting (vs Metro Core)",
-      "urban_diymicro"           = "Micro (vs Metro Core)",
-      "urban_diyrural"           = "Rural (vs Metro Core)",
-      
-      # Interaction terms
-      "near_prison_half:urban_diymetro_commuting" = "Prison (0.5 mi) × Metro Commuting",
-      "near_prison_half:urban_diymicro"           = "Prison (0.5 mi) × Micro",
-      "near_prison_half:urban_diyrural"           = "Prison (0.5 mi) × Rural",
-      "near_prison_one:urban_diymetro_commuting"  = "Prison (1 mi) × Metro Commuting",
-      "near_prison_one:urban_diymicro"            = "Prison (1 mi) × Micro",
-      "near_prison_one:urban_diyrural"            = "Prison (1 mi) × Rural",
-      "near_prison_two:urban_diymetro_commuting"  = "Prison (2 mi) × Metro Commuting",
-      "near_prison_two:urban_diymicro"            = "Prison (2 mi) × Micro",
-      "near_prison_two:urban_diyrural"            = "Prison (2 mi) × Rural",
-      
-      # Other covariates
-      "ACCESS2_CrudePrev"      = "No Health Insurance (%)",
-      "pct_black"          = "% Black",
-      "unemployment_rate"  = "Unemployment Rate",
-      "median_hh_income"   = "Median HH Income (10k)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
-      "ozone_100"          = "Ozone (per 0.01 unit)",
-      "pm2.5"              = "PM2.5",
-      "dieselpm"           = "Deisel PM",
-      "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
-      "(Intercept)"        = "Intercept"
-    ),
-    gof_map   = c("nobs", "r.squared", "adj.r.squared"),
-    title     = paste("Association Between Proximity to Prison and Health Outcomes Excluding Tracts that Contain Prions with Urbanicity Interaction—", prison_radius_labels[radius]),
-    output    = paste0("4-Tables/table_prison_without_prison_tracts_with_interaction_", radius, ".docx")
-  )
-  cat("Saved: 4-Tables/table_prison_without_prison_tracts_with_interaction", radius, ".docx\n")
-}
+CA_CF_complete[, excluded := GEOID %in% institution_tract$GEOID]
+
+# Compare excluded vs retained
+CA_CF_complete[, .(
+  N = .N,
+  mean_cooks = mean(cooks_d),
+  max_cooks = max(cooks_d),
+  n_outliers = sum(abs(std_resid) > 3)
+), by = excluded]
+
+# Top influential excluded tracts
+CA_CF_complete[excluded == TRUE][order(-cooks_d)]
