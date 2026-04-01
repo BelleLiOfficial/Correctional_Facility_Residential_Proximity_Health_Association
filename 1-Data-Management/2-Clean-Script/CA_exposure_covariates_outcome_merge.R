@@ -1,5 +1,5 @@
 # CA Data Merging and Cleaning 
-
+library(here)
 library(readr)
 library(readxl)
 library(data.table)
@@ -69,3 +69,4 @@ CA_CF_final[, prison_tract := ifelse(GEOID %in% prison_geoids, 1, 0)]
 
 # Save CA_CF_final
 fwrite(CA_CF_final, here("1-Data-Management/1-Dataset/","CA_CF_MLR_ready.csv"))
+

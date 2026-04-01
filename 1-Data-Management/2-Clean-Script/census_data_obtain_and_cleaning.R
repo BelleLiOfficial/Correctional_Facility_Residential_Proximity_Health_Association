@@ -76,11 +76,20 @@ head(dt_wide[, .(GEOID, total_for_insurance, total_uninsured, pct_uninsured)])
 # Select final columns
 final_census_dt <- dt_wide[, .(GEOID, NAME, total_pop, pct_black, pct_hispanic, unemployment_rate,
                                median_hh_income, pct_uninsured)]
-# Join urbanicity data
+# Join population density data
 load(here("1-Data-Management", "1-Dataset","ICPSR_urbannicity_2010_tract.rda"))
-urban_tract_2010 <- setDT(da38606.0001)
-urbannicity <- urban_tract_2010 [, .(RUCA_PRIMARY_2010, TRACT_FIPS10)]
-joined_dt <- final_census_dt[urbannicity, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
+urbanicity_2010 <- setDT(da38606.0001)
+poop_density <- urbanicity_2010 [, .(TRACT_FIPS10, POP_DENSITY)]
+joined_dt <- final_census_dt[poop_density, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
+
+# Create quartiles for urban core tracts only
+joined_dt[, quintile := cut(POP_DENSITY,
+                          breaks = quantile(POP_DENSITY, 
+                                            probs = c(0, 0.20, 0.40, 0.60, 0.80, 1),
+                                            na.rm = TRUE),
+                          labels = c("Q1", "Q2", "Q3", "Q4", "Q5"),
+                          include.lowest = TRUE)]
+
 
 # Save final data
 fwrite(joined_dt, here("1-Data-Management/1-Dataset/","CA_SES.csv"))
