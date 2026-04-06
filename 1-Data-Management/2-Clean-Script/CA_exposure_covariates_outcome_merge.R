@@ -25,9 +25,6 @@ CA_CF_combine <- Reduce(function(x, y) merge(x, y, by.x = "GEOID", by.y = "GEOID
 # Replace NA with 0 in primary_care_HPSA
 CA_CF_combine[is.na(primary_care_HPSA), primary_care_HPSA := 0]
 
-# Convert the unit of income to 10k dollars
-CA_CF_combine[  , median_hh_income := median_hh_income / 10000]
-
 # Collapse RUCA categories into 4 urbanicity groups
 CA_CF_combine[, urban_diy := fcase(
   grepl("^\\(01\\)", RUCA_PRIMARY_2010), "metro_core",
@@ -36,8 +33,8 @@ CA_CF_combine[, urban_diy := fcase(
   default = "rural"
 )]
 
-# Set metro_core as reference level
-CA_CF_combine[, urban_diy := factor(urban_diy, levels = c("metro_core", "metro_commuting", "micro", "rural"))]
+# Convert the unit of income to 10k dollars
+CA_CF_combine[  , median_hh_income := median_hh_income / 10000]
 
 # Ozone: rescale to per 0.01 unit (multiply by 100)
 CA_CF_combine[, ozone_100 := ozone * 100]
@@ -69,4 +66,3 @@ CA_CF_final[, prison_tract := ifelse(GEOID %in% prison_geoids, 1, 0)]
 
 # Save CA_CF_final
 fwrite(CA_CF_final, here("1-Data-Management/1-Dataset/","CA_CF_MLR_ready.csv"))
-
