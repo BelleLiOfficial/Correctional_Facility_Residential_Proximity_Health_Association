@@ -12,7 +12,6 @@ CA_CF_final$urban_diy <- factor(CA_CF_final$urban_diy,
 
 
 # Log transform Cleanup Sites score
-
 CA_CF_final[, cleanup_sites_log := log10(cleanup_sites+ 1)]
 
 
@@ -198,7 +197,7 @@ outcome_labels <- c(
 asthma_ed_visit = "Asthma ED Visits"
 )
 covariates <- "+ ACCESS2_CrudePrev + pct_black + median_age + unemployment_rate + median_hh_income + urban_diy +
-quintile + primary_care_HPSA + cleanup_sites + incarceration_rate + NEAR_DIST"
+quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
 
 # Custom formatting function to avoid scientific notation
 fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
@@ -246,7 +245,7 @@ for (radius in jail_radii) {
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
-      "cleanup_sites"      = "Cleanup Sites",
+      "cleanup_sites_log"      = "Cleanup Sites (log transformed)",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
       "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
@@ -307,7 +306,7 @@ for (radius in jail_radii) {
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
-      "cleanup_sites"      = "Cleanup Sites",
+      "cleanup_sites_log"      = "Cleanup Sites (log transformed)",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
       "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
@@ -363,7 +362,7 @@ for (radius in prison_radii) {
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM" ,
-      "cleanup_sites"      = "Cleanup Sites",
+      "cleanup_sites_log"      = "Cleanup Sites (log transformed)",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
       "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
@@ -424,7 +423,7 @@ for (radius in prison_radii) {
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
-      "cleanup_sites"      = "Cleanup Sites",
+      "cleanup_sites_log"      = "Cleanup Sites (log transformed)",
       "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
       "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
       "(Intercept)"        = "Intercept"
@@ -437,248 +436,3 @@ for (radius in prison_radii) {
   cat("Saved: 4-Tables/table_prison_", radius, ".docx\n")
 }
 
-#  ----- Table Generating (Environmental Covariates)------
-
-# Define outcomes and radii
-outcomes <- c("asthma_ed_visit")
-outcome_labels <- c(
-  asthma_ed_visit = "Asthma ED Visits"
-)
-covariates <- " + pm2.5 + ozone_100 + dieselpm"
-
-# Custom formatting function to avoid scientific notation
-fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
-
-# ── JAIL TABLES ────────────────────────────────────────────────────────────────
-library(modelsummary)
-library(flextable)
-
-jail_radii <- c("near_jail_half", "near_jail_one", "near_jail_two")
-jail_radius_labels <- c(
-  near_jail_half   = "Within 0.5 Miles",
-  near_jail_one    = "Within 1 Mile" ,
-  near_jail_two    = "Within 2 Mile" 
-)
-
-for (radius in jail_radii) {
-  models <- lapply(outcomes, function(outcome) {
-    formula <- as.formula(paste(outcome, "~", radius, covariates))
-    lm(formula, data = CA_CF_final)
-  })
-  names(models) <- outcome_labels[outcomes]
-  
-  modelsummary(
-    models,
-    fmt       = 5,
-    stars     = TRUE,
-    statistic = c("std.error", "p.value"),
-    coef_map  = c(
-      "near_jail_half"     = "Near Jail (0.5 mi)",
-      "near_jail_one"      = "Near Jail (1 mi)",
-      "near_jail_two"      = "Near Jail (2 mi)",
-      "ACCESS2_CrudePrev"      = "No Health Insurance (%)",
-      "pct_black"          = "% Black",
-      "unemployment_rate"  = "Unemployment Rate",
-      "median_hh_income"   = "Median HH Income (10k)",
-      "median_age"         = "Median Age",
-      "urban_diymetro_commuting" = "Metro Commuting (vs Metro Core)",
-      "urban_diymicro"           = "Micro (vs Metro Core)",
-      "urban_diyrural"           = "Rural (vs Metro Core)",
-      "quintileQ4"          = "Medium-high population density (vs High density)",
-      "quintileQ3"          = "Medium population density (vs High density)",
-      "quintileQ2"          = "Medium-low population density (vs High density)",
-      "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
-      "ozone_100"          = "Ozone (per 0.01 unit)",
-      "pm2.5"              = "PM2.5",
-      "dieselpm"           = "Deisel PM",
-      "cleanup_sites"      = "Cleanup Sites",
-      "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
-      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
-      "(Intercept)"        = "Intercept"
-    ),
-    gof_map   = c("nobs", "r.squared", "adj.r.squared"),
-    title     = paste("Association Between Proximity to Jail and Health Outcomes —", jail_radius_labels[radius]),
-    output    = paste0("4-Tables/table_enviro_", radius, ".docx"),
-    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
-  )
-  cat("Saved: 4-Tables/table_jail_", radius, ".docx\n")
-}
-
-# ── JAIL TABLES (NO JAIL TRACTS)──────────────────────────────────────────────
-library(modelsummary)
-library(flextable)
-
-# Define prison radii and labels
-jail_radii <- c("near_jail_half", "near_jail_one", "near_jail_two")
-jail_radius_labels <- c(
-  near_jail_half   = "Within 0.5 Miles",
-  near_jail_one    = "Within 1 Mile",
-  near_jail_two    = "Within 2 Mile"
-)
-
-# Exclude jail tracts from analysis
-CA_CF_analysis <- CA_CF_final[jail_tract == 0]
-
-# Run models for each radius
-for (radius in jail_radii) {
-  models <- lapply(outcomes, function(outcome) {
-    formula <- as.formula(paste(outcome, "~", radius, covariates))
-    lm(formula, data = CA_CF_analysis)  # Using filtered data
-  })
-  names(models) <- outcome_labels[outcomes]
-  
-  modelsummary(
-    models,
-    fmt       = 5,
-    stars     = TRUE,
-    statistic = c("std.error", "p.value"),
-    coef_map  = c(
-      "near_jail_half"     = "Near Jail (0.5 mi)",
-      "near_jail_one"      = "Near Jail (1 mi)",
-      "near_jail_two"      = "Near Jail (2 mi)",
-      "ACCESS2_CrudePrev"      = "No Health Insurance (%)",
-      "pct_black"          = "% Black",
-      "unemployment_rate"  = "Unemployment Rate",
-      "median_hh_income"   = "Median HH Income (10k)",
-      "median_age"         = "Median Age",
-      "urban_diymetro_commuting" = "Metro Commuting (vs Metro Core)",
-      "urban_diymicro"           = "Micro (vs Metro Core)",
-      "urban_diyrural"           = "Rural (vs Metro Core)",
-      "quintileQ4"          = "Medium-high population density (vs High density)",
-      "quintileQ3"          = "Medium population density (vs High density)",
-      "quintileQ2"          = "Medium-low population density (vs High density)",
-      "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
-      "ozone_100"          = "Ozone (per 0.01 unit)",
-      "pm2.5"              = "PM2.5",
-      "dieselpm"           = "Deisel PM",
-      "cleanup_sites"      = "Cleanup Sites",
-      "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
-      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
-      "(Intercept)"        = "Intercept"
-    ),
-    gof_map   = c("nobs", "r.squared", "adj.r.squared"),
-    title     = paste("Association Between Proximity to Jail and Health Outcomes Excluding Tracts that Contain Jails —", jail_radius_labels[radius]),
-    output    = paste0("4-Tables/table_enviro_without_jail_tracts_", radius, ".docx"),
-    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
-  )
-  cat("Saved: 4-Tables/table_jail_", radius, ".docx\n")
-}
-
-# ── PRISON TABLES ────────────────────────────────────────────────────────────────
-library(modelsummary)
-library(flextable)
-
-prison_radii <- c("near_prison_half", "near_prison_one", "near_prison_two")
-prison_radius_labels <- c(
-  near_prison_half   = "Within 0.5 Miles",
-  near_prison_one    = "Within 1 Mile" ,
-  near_prison_two    = "Within 2 Mile" 
-)
-
-for (radius in prison_radii) {
-  models <- lapply(outcomes, function(outcome) {
-    formula <- as.formula(paste(outcome, "~", radius, covariates))
-    lm(formula, data = CA_CF_final)
-  })
-  names(models) <- outcome_labels[outcomes]
-  
-  modelsummary(
-    models,
-    fmt       = 5,
-    stars     = TRUE,
-    statistic = c("std.error", "p.value"),
-    coef_map  = c(
-      "near_prison_half"     = "Near Prison (0.5 mi)",
-      "near_prison_one"      = "Near Prison (1 mi)",
-      "near_prison_two"      = "Near Prison (2 mi)",
-      "ACCESS2_CrudePrev"      = "No Health Insurance (%)",
-      "pct_black"          = "% Black",
-      "unemployment_rate"  = "Unemployment Rate",
-      "median_hh_income"   = "Median HH Income (10k)",
-      "median_age"         = "Median Age",
-      "urban_diymetro_commuting" = "Metro Commuting (vs Metro Core)",
-      "urban_diymicro"           = "Micro (vs Metro Core)",
-      "urban_diyrural"           = "Rural (vs Metro Core)",
-      "quintileQ4"          = "Medium-high population density (vs High density)",
-      "quintileQ3"          = "Medium population density (vs High density)",
-      "quintileQ2"          = "Medium-low population density (vs High density)",
-      "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
-      "ozone_100"          = "Ozone (per 0.01 unit)",
-      "pm2.5"              = "PM2.5",
-      "dieselpm"           = "Deisel PM" ,
-      "cleanup_sites"      = "Cleanup Sites",
-      "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
-      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
-      "(Intercept)"        = "Intercept"
-    ),
-    gof_map   = c("nobs", "r.squared", "adj.r.squared"),
-    title     = paste("Association Between Proximity to Prison and Health Outcomes —", prison_radius_labels[radius]),
-    output    = paste0("4-Tables/table_enviro_", radius, ".docx"),
-    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
-  )
-  cat("Saved: 4-Tables/table_prison_", radius, ".docx\n")
-}
-
-# ── PRISON TABLES (NO PRISON TRACTS)──────────────────────────────────────────────
-library(modelsummary)
-library(flextable)
-
-# Define prison radii and labels
-prison_radii <- c("near_prison_half", "near_prison_one", "near_prison_two")
-prison_radius_labels <- c(
-  near_prison_half   = "Within 0.5 Miles",
-  near_prison_one    = "Within 1 Mile",
-  near_prison_two    = "Within 2 Mile"
-)
-
-# Exclude prison tracts from analysis
-CA_CF_analysis <- CA_CF_final[prison_tract == 0]
-
-# Run models for each radius
-for (radius in prison_radii) {
-  models <- lapply(outcomes, function(outcome) {
-    formula <- as.formula(paste(outcome, "~", radius, covariates))
-    lm(formula, data = CA_CF_analysis)  # Using filtered data
-  })
-  names(models) <- outcome_labels[outcomes]
-  
-  modelsummary(
-    models,
-    fmt       = 5,
-    stars     = TRUE,
-    statistic = c("std.error", "p.value"),
-    coef_map  = c(
-      "near_prison_half"     = "Near Prison (0.5 mi)",
-      "near_prison_one"      = "Near Prison (1 mi)",
-      "near_prison_two"      = "Near Prison (2 mi)",
-      "ACCESS2_CrudePrev"      = "No Health Insurance (%)",
-      "pct_black"          = "% Black",
-      "unemployment_rate"  = "Unemployment Rate",
-      "median_age"         = "Median Age",
-      "median_hh_income"   = "Median HH Income (10k)",
-      "urban_diymetro_commuting" = "Metro Commuting (vs Metro Core)",
-      "urban_diymicro"           = "Micro (vs Metro Core)",
-      "urban_diyrural"           = "Rural (vs Metro Core)",
-      "quintileQ4"          = "Medium-high population density (vs High density)",
-      "quintileQ3"          = "Medium population density (vs High density)",
-      "quintileQ2"          = "Medium-low population density (vs High density)",
-      "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
-      "ozone_100"          = "Ozone (per 0.01 unit)",
-      "pm2.5"              = "PM2.5",
-      "dieselpm"           = "Deisel PM",
-      "cleanup_sites"      = "Cleanup Sites",
-      "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
-      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
-      "(Intercept)"        = "Intercept"
-    ),
-    gof_map   = c("nobs", "r.squared", "adj.r.squared"),
-    title     = paste("Association Between Proximity to Prison and Health Outcomes Excluding Tracts that Contain Prions —", prison_radius_labels[radius]),
-    output    = paste0("4-Tables/table_enviro_without_prison_tracts_", radius, ".docx"),
-    notes     = "38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
-  )
-  cat("Saved: 4-Tables/table_prison_", radius, ".docx\n")
-}

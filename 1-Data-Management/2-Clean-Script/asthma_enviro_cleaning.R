@@ -1,21 +1,30 @@
 library(readxl)
+library(readr)
 library(data.table)
-CalEnviroScreen <- read_excel("1-Data-Management/1-Dataset/ CalEnviroScreen 4.0.xlsx")
-setDT(CalEnviroScreen)
+CalEnviroScreen_4 <- read_excel("1-Data-Management/1-Dataset/ CalEnviroScreen 4.0.xlsx")
+CalEnviroScreen_3 <- read_csv("1-Data-Management/1-Dataset/calenviroscreen-3.0-results-june-2018-update.csv")
+setDT(CalEnviroScreen_4)
+setDT(CalEnviroScreen_3)
 
-# Select only GEOID and Asthma
-asthma_ed_visit <- CalEnviroScreen[, .(`Census Tract`, Asthma, `Diesel PM`, Ozone, PM2.5, `Cleanup Sites`)]
+# Select GEOID, Asthma ED visit rate, and air pollution indicators from CalEnviroScreen_4
+asthma_ed_visit <- CalEnviroScreen_4[, .(`Census Tract`, Asthma, `Diesel PM`, Ozone, PM2.5)]
+
+# Select GEOID, Clean up site from CalEnviroScreen_3
+cleanup <- CalEnviroScreen_3[, .(`Census Tract`, `Cleanup Sites`)]
+
+# Merge two tables together
+merge <- asthma_ed_visit[cleanup, on = .(`Census Tract`)]
 
 # Rename columns
-setnames(asthma_ed_visit, 
+setnames(merge, 
          old = c("Census Tract", "Asthma", "Diesel PM", "Ozone", "PM2.5", "Cleanup Sites"), 
          new = c("GEOID", "asthma_ed_visit", "dieselpm", "ozone", "pm2.5", "cleanup_sites"))
 
 # Convert GEOID to character first
-asthma_ed_visit[, GEOID := as.character(GEOID)]
+merge[, GEOID := as.character(GEOID)]
 
 # Fix 10-digit values by adding a leading zero
-asthma_ed_visit[nchar(GEOID) == 10, GEOID := paste0("0", GEOID)]
+merge[nchar(GEOID) == 10, GEOID := paste0("0", GEOID)]
 
 # Save
-fwrite(asthma_ed_visit, "1-Data-Management/1-Dataset/asthma_enviro.csv")
+fwrite(merge, "1-Data-Management/1-Dataset/asthma_enviro.csv")
