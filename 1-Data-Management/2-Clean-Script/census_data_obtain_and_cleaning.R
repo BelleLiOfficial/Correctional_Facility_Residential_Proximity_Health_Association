@@ -86,7 +86,7 @@ urbannicity <- urban_tract_2010 [, .(RUCA_PRIMARY_2010, TRACT_FIPS10, POP_DENSIT
 joined_dt <- final_census_dt[urbannicity, on = .(GEOID = TRACT_FIPS10), nomatch = NULL]
 
 
-# Create quartiles for urban core tracts only
+# Create quantile for population density
 joined_dt[, quintile := cut(POP_DENSITY,
                           breaks = quantile(POP_DENSITY, 
                                             probs = c(0, 0.20, 0.40, 0.60, 0.80, 1),

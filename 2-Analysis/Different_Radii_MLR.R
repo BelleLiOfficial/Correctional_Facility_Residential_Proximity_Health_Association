@@ -436,3 +436,84 @@ for (radius in prison_radii) {
   cat("Saved: 4-Tables/table_prison_", radius, ".docx\n")
 }
 
+# Define outcomes and radii
+outcomes <- c("asthma_ed_visit")
+outcome_labels <- c(
+  asthma_ed_visit = "Asthma ED Visits"
+)
+covariates <- "+ ACCESS2_CrudePrev + pct_black + median_age + unemployment_rate + median_hh_income + urban_diy +
+quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
+
+# Custom formatting function to avoid scientific notation
+fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
+
+# ── JAIL + PRISON TABLES ────────────────────────────────────────────────────────────────
+
+# Define outcomes and radii
+outcomes <- c("asthma_ed_visit")
+outcome_labels <- c(
+  asthma_ed_visit = "Asthma ED Visits"
+)
+covariates <- "+ ACCESS2_CrudePrev + pct_black + median_age + unemployment_rate + median_hh_income + urban_diy +
+quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
+
+# Custom formatting function to avoid scientific notation
+fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
+
+library(modelsummary)
+library(flextable)
+
+radii <- c("near_jail_half + near_prison_half", "near_jail_one + near_prison_one", "near_jail_two + near_prison_two")
+radius_labels <- setNames(
+  c("Within 0.5 Miles", "Within 1 Mile", "Within 2 Miles"),
+  radii
+)
+
+for (radius in radii) {
+  models <- lapply(outcomes, function(outcome) {
+    formula <- as.formula(paste(outcome, "~", radius, covariates))
+    lm(formula, data = CA_CF_final)
+  })
+  names(models) <- outcome_labels[outcomes]
+
+  
+  modelsummary(
+    models,
+    fmt       = 5,
+    stars     = TRUE,
+    statistic = c("std.error", "p.value"),
+    coef_map  = c(
+      "near_jail_half"     = "Near Jail (0.5 mi)",
+      "near_jail_one"      = "Near Jail (1 mi)",
+      "near_jail_two"      = "Near Jail (2 mi)",
+      "near_prison_half"     = "Near Prison (0.5 mi)",
+      "near_prison_one"      = "Near Prison (1 mi)",
+      "near_prison_two"      = "Near Prison (2 mi)",
+      "ACCESS2_CrudePrev"      = "No Health Insurance (%)",
+      "pct_black"          = "% Black",
+      "unemployment_rate"  = "Unemployment Rate",
+      "median_hh_income"   = "Median HH Income (10k)",
+      "median_age"         = "Median Age",
+      "urban_diymetro_commuting" = "Metro Commuting (vs Metro Core)",
+      "urban_diymicro"           = "Micro (vs Metro Core)",
+      "urban_diyrural"           = "Rural (vs Metro Core)",
+      "quintileQ4"          = "Medium-high population density (vs High density)",
+      "quintileQ3"          = "Medium population density (vs High density)",
+      "quintileQ2"          = "Medium-low population density (vs High density)",
+      "quintileQ1"          = "Low population density (vs High density)",
+      "primary_care_HPSA"  = "Primary Care HPSA Score",
+      "ozone_100"          = "Ozone (per 0.01 unit)",
+      "pm2.5"              = "PM2.5",
+      "dieselpm"           = "Deisel PM",
+      "cleanup_sites_log"      = "Cleanup Sites (log transformed)",
+      "incarceration_rate" = "Neighborhood State Prison Incarceration Rate (1k)",
+      "NEAR_DIST"          = "Euclidean Distance from the Centriod of Tract to the Nearest Emergency Department",
+      "(Intercept)"        = "Intercept"
+    ),
+    gof_map   = c("nobs", "r.squared", "adj.r.squared"),
+    title     = paste("Association Between Proximity to Carceral Facilities and Health Outcomes —", radius_labels[radius]),
+    output    = paste0("4-Tables/table_", radius, ".docx"),
+    notes     = "Note: 38 tracts with >50% institutionalized population were excluded from the multivariable linear regression" 
+  )
+  cat("Saved: 4-Tables/table_jail_", radius, ".docx\n")
+}

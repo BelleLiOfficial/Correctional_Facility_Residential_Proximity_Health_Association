@@ -1,12 +1,12 @@
 library(readxl)
 library(data.table)
 
-Jail_Buffer_Half   <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_Tract_2010_Jail_Buffer_Half_TableToExcel.xlsx")
-Jail_Buffer_One    <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_Tract_2010_Jail_Buffer_One_TableToExcel.xlsx")
-Jail_Buffer_Two    <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_Tract_2010_Jail_Buffer_Two_TableToExcel.xlsx")
-Prison_Buffer_Half <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_Tract_2010_Prison_Buffer_Half_TableToExcel.xlsx")
-Prison_Buffer_One  <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_Tract_2010_Prison_Buffer_One_TableToExcel.xlsx")
-Prison_Buffer_Two  <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_Tract_2010_Prison_Buffer_Two_TableToExcel.xlsx")
+Jail_Buffer_Half   <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/Jails_Buffer_half_SpatialJoin_TableToExcel.xlsx")
+Jail_Buffer_One    <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/Jails_Buffer_one_SpatialJoin_TableToExcel.xlsx")
+Jail_Buffer_Two    <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/Jails_Buffer_two_SpatialJoin_TableToExcel.xlsx")
+Prison_Buffer_Half <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/Prisons_Buffer_half_SpatialJoin_TableToExcel.xlsx")
+Prison_Buffer_One  <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/Prisons_Buffer_one_SpatialJoin_TableToExcel.xlsx")
+Prison_Buffer_Two  <- read_excel("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/Prisons_Buffer_two_SpatialJoin_TableToExcel.xlsx")
 
 # Find all data.frames and convert in place
 df_names <- Filter(function(x) is.data.frame(get(x)), ls())
@@ -26,20 +26,20 @@ Prison_Buffer_Half[, near_prison_half := ifelse(Join_Count != 0, 1, 0)]
 Prison_Buffer_One[, near_prison_one := ifelse(Join_Count != 0, 1, 0)]
 Prison_Buffer_Two[, near_prison_two := ifelse(Join_Count != 0, 1, 0)]
 
-# Keep only the GEOID10 and near_jail/near prison colunms
-Jail_Buffer_Half   <- Jail_Buffer_Half[, .(GEOID10, near_jail_half)]
-Jail_Buffer_One    <- Jail_Buffer_One[, .(GEOID10, near_jail_one)]
-Jail_Buffer_Two    <- Jail_Buffer_Two[, .(GEOID10, near_jail_two)]
-Prison_Buffer_Half <- Prison_Buffer_Half[, .(GEOID10, near_prison_half)]
-Prison_Buffer_One  <- Prison_Buffer_One[, .(GEOID10, near_prison_one)]
-Prison_Buffer_Two  <- Prison_Buffer_Two[, .(GEOID10, near_prison_two)]
+# Keep only the GEOID and near_jail/near prison colunms
+Jail_Buffer_Half   <- Jail_Buffer_Half[, .(GEOID, near_jail_half)]
+Jail_Buffer_One    <- Jail_Buffer_One[, .(GEOID, near_jail_one)]
+Jail_Buffer_Two    <- Jail_Buffer_Two[, .(GEOID, near_jail_two)]
+Prison_Buffer_Half <- Prison_Buffer_Half[, .(GEOID, near_prison_half)]
+Prison_Buffer_One  <- Prison_Buffer_One[, .(GEOID, near_prison_one)]
+Prison_Buffer_Two  <- Prison_Buffer_Two[, .(GEOID, near_prison_two)]
 
 # List of all data.tables
 dt_list <- list(Jail_Buffer_Half, Jail_Buffer_One, Jail_Buffer_Two, Prison_Buffer_Half, Prison_Buffer_One, Prison_Buffer_Two)
 
 # Merge all by common key
 combined <- Reduce(
-  function(x, y) merge(x, y, by = "GEOID10", all = TRUE),
+  function(x, y) merge(x, y, by = "GEOID", all = TRUE),
   dt_list
 )
 
