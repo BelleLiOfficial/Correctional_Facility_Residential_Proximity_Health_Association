@@ -7,7 +7,7 @@ library(data.table)
 # Read and convert all to data.table
 asthma_enviro         <- as.data.table(read_csv("1-Data-Management/1-Dataset/asthma_enviro.csv"))
 CA_HPSA_primary_care  <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_HPSA_primary_care.csv"))
-CA_tract_nearCF       <- as.data.table(read_csv("1-Data-Management/1-Dataset/TIGER_Shapefiles_Based/CA_tracts_near_jail+prison.csv"))
+CA_tract_nearCF       <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_tracts_near_jail+prison.csv"))
 CA_SES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_SES.csv"))
 PLACES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2021_release_20260121.csv"))
 CA_incar_rate         <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_incarceration_rate_tract.csv"))

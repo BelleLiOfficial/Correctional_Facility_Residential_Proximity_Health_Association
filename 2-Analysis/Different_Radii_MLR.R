@@ -1,6 +1,8 @@
 # Multiple linear regression: asthma ED visit rate and residential proximity to correctional facilities
 library(readr)
 library(data.table)
+library(flextable)
+
 CA_CF_final <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_CF_MLR_ready.csv"))
 
 # Set Q5 as reference level 
@@ -21,84 +23,52 @@ quantile(CA_CF_final$cleanup_sites_log, na.rm = TRUE)
 cor.test(CA_CF_final$cleanup_sites_log, as.numeric(CA_CF_final$near_jail_half))
 cor.test(CA_CF_final$cleanup_sites_log, as.numeric(CA_CF_final$near_prison_half))
 
-#  ---- Descriptive data -----
-# Get the N, population, and incarceration rate of prison tracts
-CA_CF_final[prison_tract == 1, .N]
-mean(CA_CF_final[prison_tract == 1, total_pop])
-prison_tract_pop <- CA_CF_final[prison_tract == 1, .(GEOID, total_pop)]
-mean(CA_CF_final[, incarceration_rate], na.rm = TRUE)
-mean(CA_CF_final[prison_tract == 1, incarceration_rate], na.rm = TRUE)
-mean(CA_CF_final[prison_tract == 0, incarceration_rate], na.rm = TRUE)
-summary(CA_CF_final[prison_tract == 1, incarceration_rate])
-prison_tract_incar_rate <- CA_CF_final[prison_tract == 1]
+#  ---- Descriptive data ----
+# Define proximity variables
+prox_list <- list(
+  c("near_jail_half", "Jail", "0.5 mile"),
+  c("near_jail_one", "Jail", "1 mile"),
+  c("near_jail_two", "Jail", "2 miles"),
+  c("near_prison_half", "Prison", "0.5 mile"),
+  c("near_prison_one", "Prison", "1 mile"),
+  c("near_prison_two", "Prison", "2 miles")
+)
 
-# Get the rows of prison tracts with ncarcertion rate higher than the mean
-top_incar_prison_tract <- prison_tract_incar_rate[incarceration_rate > 3.484]
-
-
-# Get the N and population of jail tracts
-CA_CF_final[jail_tract == 1, .N]
-mean(CA_CF_final[jail_tract == 1, total_pop])
-jail_tract_pop <- CA_CF_final[jail_tract == 1, .(GEOID, total_pop)]
-mean(CA_CF_final[jail_tract == 1, incarceration_rate], na.rm = TRUE)
-mean(CA_CF_final[jail_tract == 0, incarceration_rate], na.rm = TRUE)
-
-
-# Summary of tracts and population near correctional facilities
-summary_proximity <- rbindlist(list(
-  # Jail proximity
+# Calculate all summaries
+summary_enhanced <- rbindlist(lapply(prox_list, function(p) {
+  dt_sub <- CA_CF_final[get(p[1]) == 1]
   data.table(
-    Facility = "Jail",
-    Radius = "0.5 mile",
-    N_Tracts = sum(CA_CF_final$near_jail_half == 1, na.rm = TRUE),
-    Pct_Tracts = sprintf("%.1f%%", mean(CA_CF_final$near_jail_half == 1, na.rm = TRUE) * 100),
-    Population = sum(CA_CF_final[near_jail_half == 1, total_pop], na.rm = TRUE),
-    Pct_Population = sprintf("%.1f%%", sum(CA_CF_final[near_jail_half == 1, total_pop], na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100)
-  ),
-  data.table(
-    Facility = "Jail",
-    Radius = "1 mile",
-    N_Tracts = sum(CA_CF_final$near_jail_one == 1, na.rm = TRUE),
-    Pct_Tracts = sprintf("%.1f%%", mean(CA_CF_final$near_jail_one == 1, na.rm = TRUE) * 100),
-    Population = sum(CA_CF_final[near_jail_one == 1, total_pop], na.rm = TRUE),
-    Pct_Population = sprintf("%.1f%%", sum(CA_CF_final[near_jail_one == 1, total_pop], na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100)
-  ),
-  data.table(
-    Facility = "Jail",
-    Radius = "2 miles",
-    N_Tracts = sum(CA_CF_final$near_jail_two == 1, na.rm = TRUE),
-    Pct_Tracts = sprintf("%.1f%%", mean(CA_CF_final$near_jail_two == 1, na.rm = TRUE) * 100),
-    Population = sum(CA_CF_final[near_jail_two == 1, total_pop], na.rm = TRUE),
-    Pct_Population = sprintf("%.1f%%", sum(CA_CF_final[near_jail_two == 1, total_pop], na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100)
-  ),
-  # Prison proximity
-  data.table(
-    Facility = "Prison",
-    Radius = "0.5 mile",
-    N_Tracts = sum(CA_CF_final$near_prison_half == 1, na.rm = TRUE),
-    Pct_Tracts = sprintf("%.1f%%", mean(CA_CF_final$near_prison_half == 1, na.rm = TRUE) * 100),
-    Population = sum(CA_CF_final[near_prison_half == 1, total_pop], na.rm = TRUE),
-    Pct_Population = sprintf("%.1f%%", sum(CA_CF_final[near_prison_half == 1, total_pop], na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100)
-  ),
-  data.table(
-    Facility = "Prison",
-    Radius = "1 mile",
-    N_Tracts = sum(CA_CF_final$near_prison_one == 1, na.rm = TRUE),
-    Pct_Tracts = sprintf("%.1f%%", mean(CA_CF_final$near_prison_one == 1, na.rm = TRUE) * 100),
-    Population = sum(CA_CF_final[near_prison_one == 1, total_pop], na.rm = TRUE),
-    Pct_Population = sprintf("%.1f%%", sum(CA_CF_final[near_prison_one == 1, total_pop], na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100)
-  ),
-  data.table(
-    Facility = "Prison",
-    Radius = "2 miles",
-    N_Tracts = sum(CA_CF_final$near_prison_two == 1, na.rm = TRUE),
-    Pct_Tracts = sprintf("%.1f%%", mean(CA_CF_final$near_prison_two == 1, na.rm = TRUE) * 100),
-    Population = sum(CA_CF_final[near_prison_two == 1, total_pop], na.rm = TRUE),
-    Pct_Population = sprintf("%.1f%%", sum(CA_CF_final[near_prison_two == 1, total_pop], na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100)
+    ID = paste(p[2], p[3]),
+    N_Tracts = nrow(dt_sub),
+    Pct_Tracts = sprintf("%.1f%%", nrow(dt_sub) / nrow(CA_CF_final) * 100),
+    Population = sum(dt_sub$total_pop, na.rm = TRUE),
+    Pct_Population = sprintf("%.1f%%", sum(dt_sub$total_pop, na.rm = TRUE) / sum(CA_CF_final$total_pop, na.rm = TRUE) * 100),
+    Metro_Core_Pct = sprintf("%.1f%%", mean(dt_sub$urban_diy == "metro_core", na.rm = TRUE) * 100),
+    Metro_Commuting_Pct = sprintf("%.1f%%", mean(dt_sub$urban_diy == "metro_commuting", na.rm = TRUE) * 100),
+    Micro_Pct = sprintf("%.1f%%", mean(dt_sub$urban_diy == "micro", na.rm = TRUE) * 100),
+    Rural_Pct = sprintf("%.1f%%", mean(dt_sub$urban_diy == "rural", na.rm = TRUE) * 100)
   )
-))
+}))
 
-print(summary_proximity)
+# Transpose: variables as rows
+summary_wide <- dcast(
+  melt(summary_enhanced, id.vars = "ID"),
+  variable ~ ID
+)
+
+# Export to Word
+save_as_docx(
+  autofit(
+    set_header_labels(
+      set_caption(
+        flextable(summary_wide),
+        "Numbers of Census Tracts, Population, and Urbanicity Distribution by Proximity to Correctional Facilities"
+      ),
+      variable = "Measure"
+    )
+  ),
+  path = "4-Tables/proximity_summary_transposed.docx"
+)
 
 # Summary of urbanicity of tracts near correctional facilities
 
@@ -204,7 +174,7 @@ fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
 
 # ── JAIL TABLES ────────────────────────────────────────────────────────────────
 library(modelsummary)
-library(flextable)
+
 
 jail_radii <- c("near_jail_half", "near_jail_one", "near_jail_two")
 jail_radius_labels <- c(
@@ -222,7 +192,7 @@ for (radius in jail_radii) {
   
   modelsummary(
     models,
-    fmt       = 5,
+    fmt       = 3,
     stars     = TRUE,
     statistic = c("std.error", "p.value"),
     coef_map  = c(
@@ -260,7 +230,7 @@ for (radius in jail_radii) {
 
 # ── JAIL TABLES (NO JAIL TRACTS)──────────────────────────────────────────────
 library(modelsummary)
-library(flextable)
+
 
 # Define prison radii and labels
 jail_radii <- c("near_jail_half", "near_jail_one", "near_jail_two")
@@ -283,7 +253,7 @@ for (radius in jail_radii) {
   
   modelsummary(
     models,
-    fmt       = 5,
+    fmt       = 3,
     stars     = TRUE,
     statistic = c("std.error", "p.value"),
     coef_map  = c(
@@ -321,7 +291,7 @@ for (radius in jail_radii) {
 
 # ── PRISON TABLES ────────────────────────────────────────────────────────────────
 library(modelsummary)
-library(flextable)
+
 
 prison_radii <- c("near_prison_half", "near_prison_one", "near_prison_two")
 prison_radius_labels <- c(
@@ -339,7 +309,7 @@ for (radius in prison_radii) {
   
   modelsummary(
     models,
-    fmt       = 5,
+    fmt       = 3,
     stars     = TRUE,
     statistic = c("std.error", "p.value"),
     coef_map  = c(
@@ -377,7 +347,7 @@ for (radius in prison_radii) {
 
 # ── PRISON TABLES (NO PRISON TRACTS)──────────────────────────────────────────────
 library(modelsummary)
-library(flextable)
+
 
 # Define prison radii and labels
 prison_radii <- c("near_prison_half", "near_prison_one", "near_prison_two")
@@ -400,7 +370,7 @@ for (radius in prison_radii) {
   
   modelsummary(
     models,
-    fmt       = 5,
+    fmt       = 3,
     stars     = TRUE,
     statistic = c("std.error", "p.value"),
     coef_map  = c(
@@ -461,7 +431,7 @@ quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIS
 fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
 
 library(modelsummary)
-library(flextable)
+
 
 radii <- c("near_jail_half + near_prison_half", "near_jail_one + near_prison_one", "near_jail_two + near_prison_two")
 radius_labels <- setNames(
@@ -479,7 +449,7 @@ for (radius in radii) {
   
   modelsummary(
     models,
-    fmt       = 5,
+    fmt       = 3,
     stars     = TRUE,
     statistic = c("std.error", "p.value"),
     coef_map  = c(
