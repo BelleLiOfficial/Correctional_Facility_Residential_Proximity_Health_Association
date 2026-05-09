@@ -3,7 +3,7 @@ library(readr)
 library(data.table)
 library(here)
 
-CA_hospitals <- read_csv("1-Data-Management/1-Dataset/licensed-healthcare-facility-listing-june-30-2019.csv")
+CA_hospitals <- read_csv("1-Data-Management/1-Dataset/licensed-healthcare-facility-listing-december-31-2016.csv")
 setDT(CA_hospitals)
 
 # Get the descriptive statistics of suspense status, ER service level

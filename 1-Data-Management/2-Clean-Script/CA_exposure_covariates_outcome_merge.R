@@ -9,7 +9,7 @@ asthma_enviro         <- as.data.table(read_csv("1-Data-Management/1-Dataset/ast
 CA_HPSA_primary_care  <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_HPSA_primary_care.csv"))
 CA_tract_nearCF       <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_tracts_near_jail+prison.csv"))
 CA_SES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_SES.csv"))
-PLACES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2021_release_20260121.csv"))
+PLACES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2020_release_20260422.csv"))
 CA_incar_rate         <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_incarceration_rate_tract.csv"))
 CA_ED_distance        <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_ED_distance.csv"))
 
@@ -63,6 +63,12 @@ prison_geoids <- CA_prison_tract[, GEOID]
 
 # Create binary indicator for prison tracts in CA_CF_final
 CA_CF_final[, prison_tract := ifelse(GEOID %in% prison_geoids, 1, 0)]
+
+# Check the number of the institutionalized tracts are also prison tracts
+nrow(CA_prison_tract[institution_tract, on = "GEOID", nomatch = NULL])
+
+# Check the number unique prison tracts are included into the main analysis
+sum(CA_CF_final$prison_tract == 1)
 
 # Save CA_CF_final
 fwrite(CA_CF_final, here("1-Data-Management/1-Dataset/","CA_CF_MLR_ready.csv"))

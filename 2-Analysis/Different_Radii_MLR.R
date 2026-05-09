@@ -150,15 +150,6 @@ ggplot(CA_CF_final, aes(x = quintile, y = median_age, fill = urban_diy)) +
        x = "Population Density Quintile", y = "Median Age") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-# Check normality first
-hist(CA_CF_final$median_age)
-shapiro.test(sample(CA_CF_final$median_age, 5000))  # sample if N>5000
-
-# If reasonably normal, use ANOVA (more power)
-summary(aov(median_age ~ quintile, data = CA_CF_final))
-summary(aov(median_age ~ urban_diy, data = CA_CF_final))
-summary(aov(median_age ~ quintile * urban_diy, data = CA_CF_final))
-
 #  ----- Table Generating (SES Covariates)------
 
 # Define outcomes and radii
@@ -174,7 +165,6 @@ fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
 
 # ── JAIL TABLES ────────────────────────────────────────────────────────────────
 library(modelsummary)
-
 
 jail_radii <- c("near_jail_half", "near_jail_one", "near_jail_two")
 jail_radius_labels <- c(
@@ -242,6 +232,11 @@ jail_radius_labels <- c(
 
 # Exclude jail tracts from analysis
 CA_CF_analysis <- CA_CF_final[jail_tract == 0]
+
+# Check the sample size
+sum(CA_CF_analysis$near_jail_half==1)
+sum(CA_CF_analysis$near_jail_one==1)
+sum(CA_CF_analysis$near_jail_two==1)
 
 # Run models for each radius
 for (radius in jail_radii) {
@@ -359,6 +354,11 @@ prison_radius_labels <- c(
 
 # Exclude prison tracts from analysis
 CA_CF_analysis <- CA_CF_final[prison_tract == 0]
+
+# Check the sample size
+sum(CA_CF_analysis$near_prison_half==1)
+sum(CA_CF_analysis$near_prison_one==1)
+sum(CA_CF_analysis$near_prison_two==1)
 
 # Run models for each radius
 for (radius in prison_radii) {
