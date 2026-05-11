@@ -150,6 +150,44 @@ ggplot(CA_CF_final, aes(x = quintile, y = median_age, fill = urban_diy)) +
        x = "Population Density Quintile", y = "Median Age") +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
+# ----- Bivariate Results ------
+outcomes <- c("asthma_ed_visit")
+outcome_labels <- c(asthma_ed_visit = "Asthma ED Visits")
+
+# Define radii for jail and prison
+jail_radii <- c("near_jail_half", "near_jail_one", "near_jail_two")
+prison_radii <- c("near_prison_half", "near_prison_one", "near_prison_two")
+
+radius_labels <- c(
+  near_jail_half    = "Jail: Within 0.5 Miles",
+  near_jail_one     = "Jail: Within 1 Mile",
+  near_jail_two     = "Jail: Within 2 Miles",
+  near_prison_half  = "Prison: Within 0.5 Miles",
+  near_prison_one   = "Prison: Within 1 Mile",
+  near_prison_two   = "Prison: Within 2 Miles"
+)
+
+# Run all models (jail + prison) for each outcome
+all_radii <- c(jail_radii, prison_radii)
+
+models <- lapply(all_radii, function(radius) {
+  formula <- as.formula(paste("asthma_ed_visit ~", radius))
+  lm(formula, data = CA_CF_final)
+})
+names(models) <- radius_labels[all_radii]
+
+# Generate table
+modelsummary(
+  models,
+  fmt        = 2,
+  statistic  = "({std.error})", 
+  stars      = c("*" = 0.05, "**" = 0.01, "***" = 0.001),
+  coef_omit  = "(Intercept)",     # hide intercept row
+  gof_map    = c("nobs", "r.squared"),
+  title      = "Bivariate Associations: Proximity to Correctional Facilities and Asthma ED Visits",
+  output     = "flextable"
+)
+
 #  ----- Table Generating (SES Covariates)------
 
 # Define outcomes and radii
@@ -158,7 +196,7 @@ outcome_labels <- c(
 asthma_ed_visit = "Asthma ED Visits"
 )
 covariates <- "+ ACCESS2_CrudePrev + pct_black + median_age + unemployment_rate + median_hh_income + urban_diy +
-quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
+quintile + HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
 
 # Custom formatting function to avoid scientific notation
 fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
@@ -201,7 +239,7 @@ for (radius in jail_radii) {
       "quintileQ3"          = "Medium population density (vs High density)",
       "quintileQ2"          = "Medium-low population density (vs High density)",
       "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
+      "HPSA"  = "Primary Care HPSA Score",
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
@@ -267,7 +305,7 @@ for (radius in jail_radii) {
       "quintileQ3"          = "Medium population density (vs High density)",
       "quintileQ2"          = "Medium-low population density (vs High density)",
       "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
+      "HPSA"  = "Primary Care HPSA Score",
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
@@ -323,7 +361,7 @@ for (radius in prison_radii) {
       "quintileQ3"          = "Medium population density (vs High density)",
       "quintileQ2"          = "Medium-low population density (vs High density)",
       "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
+      "HPSA"  = "Primary Care HPSA Score",
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM" ,
@@ -389,7 +427,7 @@ for (radius in prison_radii) {
       "quintileQ3"          = "Medium population density (vs High density)",
       "quintileQ2"          = "Medium-low population density (vs High density)",
       "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
+      "HPSA"  = "Primary Care HPSA Score",
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",
@@ -412,7 +450,7 @@ outcome_labels <- c(
   asthma_ed_visit = "Asthma ED Visits"
 )
 covariates <- "+ ACCESS2_CrudePrev + pct_black + median_age + unemployment_rate + median_hh_income + urban_diy +
-quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
+quintile + HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
 
 # Custom formatting function to avoid scientific notation
 fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
@@ -425,7 +463,7 @@ outcome_labels <- c(
   asthma_ed_visit = "Asthma ED Visits"
 )
 covariates <- "+ ACCESS2_CrudePrev + pct_black + median_age + unemployment_rate + median_hh_income + urban_diy +
-quintile + primary_care_HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
+quintile + HPSA + cleanup_sites_log + incarceration_rate + NEAR_DIST"
 
 # Custom formatting function to avoid scientific notation
 fmt_normal <- function(x) formatC(x, format = "f", digits = 2, big.mark = ",")
@@ -471,7 +509,7 @@ for (radius in radii) {
       "quintileQ3"          = "Medium population density (vs High density)",
       "quintileQ2"          = "Medium-low population density (vs High density)",
       "quintileQ1"          = "Low population density (vs High density)",
-      "primary_care_HPSA"  = "Primary Care HPSA Score",
+      "HPSA"  = "Primary Care HPSA Score",
       "ozone_100"          = "Ozone (per 0.01 unit)",
       "pm2.5"              = "PM2.5",
       "dieselpm"           = "Deisel PM",

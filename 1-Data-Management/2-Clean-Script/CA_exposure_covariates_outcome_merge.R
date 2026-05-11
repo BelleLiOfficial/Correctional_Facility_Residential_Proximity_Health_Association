@@ -13,9 +13,10 @@ PLACES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/PLA
 CA_incar_rate         <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_incarceration_rate_tract.csv"))
 CA_ED_distance        <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_ED_distance.csv"))
 
-# Get the percentage uninsured data from PLACES
+# Get the percentage uninsured data in CA from PLACES
 PLACES <- PLACES[, .(TractFIPS, ACCESS2_CrudePrev)]
 setnames(PLACES, old = "TractFIPS", new = "GEOID")
+PLACES <- PLACES[startsWith(GEOID, "06")]
 
 # Merge (left join)
 CA_CF_combine <- Reduce(function(x, y) merge(x, y, by.x = "GEOID", by.y = "GEOID", all.x = TRUE),
@@ -23,7 +24,7 @@ CA_CF_combine <- Reduce(function(x, y) merge(x, y, by.x = "GEOID", by.y = "GEOID
 
 
 # Replace NA with 0 in primary_care_HPSA
-CA_CF_combine[is.na(primary_care_HPSA), primary_care_HPSA := 0]
+CA_CF_combine[is.na(HPSA), HPSA := 0]
 
 # Collapse RUCA categories into 4 urbanicity groups
 CA_CF_combine[, urban_diy := fcase(

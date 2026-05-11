@@ -19,12 +19,12 @@ for (nm in df_names) {
 sapply(df_names, function(nm) is.data.table(get(nm)))
 
 # Add near_jail and near_prison colunms
-Jail_Buffer_Half[,  near_jail_half := ifelse(Join_Count != 0, 1, 0)]
-Jail_Buffer_One[, near_jail_one := ifelse(Join_Count != 0, 1, 0)]
-Jail_Buffer_Two[, near_jail_two := ifelse(Join_Count != 0, 1, 0)]
-Prison_Buffer_Half[, near_prison_half := ifelse(Join_Count != 0, 1, 0)]
-Prison_Buffer_One[, near_prison_one := ifelse(Join_Count != 0, 1, 0)]
-Prison_Buffer_Two[, near_prison_two := ifelse(Join_Count != 0, 1, 0)]
+Jail_Buffer_Half[,  near_jail_half := ifelse(N_Facility != 0, 1, 0)]
+Jail_Buffer_One[, near_jail_one := ifelse(N_Facility != 0, 1, 0)]
+Jail_Buffer_Two[, near_jail_two := ifelse(N_Facility != 0, 1, 0)]
+Prison_Buffer_Half[, near_prison_half := ifelse(N_Facility != 0, 1, 0)]
+Prison_Buffer_One[, near_prison_one := ifelse(N_Facility != 0, 1, 0)]
+Prison_Buffer_Two[, near_prison_two := ifelse(N_Facility != 0, 1, 0)]
 
 # Keep only the GEOID and near_jail/near prison colunms
 Jail_Buffer_Half   <- Jail_Buffer_Half[, .(GEOID, near_jail_half)]
