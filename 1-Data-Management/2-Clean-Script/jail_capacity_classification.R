@@ -27,5 +27,5 @@ CA_jail_2015_2017_rate_capacity_updated[rate_capacity_manual < 250,
 CA_jail_2015_2017_rate_capacity_updated[is.na(size_class),
                                         size_class := ifelse((rate_capacity_2013 + rate_capacity_2019)/2 >= 250, "large", "small")]
 
-fwrite(CA_jail_2015_2017_rate_capacity_updated, "1-Data-Management/1-Dataset/CA_jail_2015_2017_classified")
+fwrite(CA_jail_2015_2017_rate_capacity_updated, "1-Data-Management/1-Dataset/CA_jail_2015_2017_capacity_classified.csv")
 
