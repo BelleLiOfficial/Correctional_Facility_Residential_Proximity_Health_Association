@@ -21,7 +21,8 @@ CA_HPSA_primary <- CA_HPSA[Discipline == "Primary Care"]
 
 # Save as separate CSVs
 fwrite(CA_HPSA_mental,  "1-Data-Management/1-Dataset/CA_HPSA_mental_health.csv")
-fwrite(CA_HPSA_primary, "1-Data-Management/1-Dataset/CA_HPSA_primary_care.csv")
+setnames(CA_HPSA_primary, "HPSA Score", "HPSA")
+fwrite(CA_HPSA_primary, "1-Data-Management/1-Dataset/Old_HPSA_primary_care.csv")
 
 
 
