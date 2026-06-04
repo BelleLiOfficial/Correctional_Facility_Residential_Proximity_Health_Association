@@ -18,7 +18,7 @@ merged <- imprisonment_2020[crosswalk, on = .(FIPS = tr2020ge), nomatch = NULL]
 merged[, `:=`(imprisoned_allocated = imprisoned_count * wt_adult,
               pop_allocated = total_pop * wt_pop)]
 
-# Calculate the sum of populations in the same 2010 GEODIs
+# Calculate the sum of populations in the same 2010 GEOIDs
 imprisonment_2010 <- merged[, .(
   imprisoned_count_crosswalked_2010 = sum(imprisoned_allocated),
   total_pop_crosswalked_2010 = sum(pop_allocated)
@@ -47,7 +47,7 @@ options(scipen = 999)
 # Check for NA values
 print(sum(is.na(imprisonment_2010$incarceration_rate)))
 
-# Check ,ean incarceration rates
+# Check incarceration rates
 summary(imprisonment_2010$incarceration_rate)
 
 # Save the 2010 CA incarceration rate

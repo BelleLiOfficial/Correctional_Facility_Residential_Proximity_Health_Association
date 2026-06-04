@@ -1,0 +1,105 @@
+RUNAME,name,type,address,city,state,zip_code,rate_capacity_2019,rate_capacity_2013,rate_capacity_manual,size_class
+Alameda County Sheriffs Office,Alamty Santa Rita Jail: Rehabilitation Facility,County,5325 Broder Boulevard,Dublin,CA,94568,3489,4000,,large
+Amador County Sheriffs Office,Amador County Jail,County,700 Court Street,Jackson,CA,95642,76,76,,small
+Butte County Sheriffs Office,Butte County Jail,County,35 County Center Drive,Oroville,CA,95965,614,613,,large
+Calaveras County Sheriffs Office,Calaveras County Jail,County,1045 Jeff Tuttle Drive,San Andreas,CA,95249,100,65,,small
+Colusa County Sheriffs Office,Colusa County Jail,County,929 Bridge Street,Colusa,CA,95932,92,92,,small
+Contra Costa County Sheriffs Office,Main Detention Center,County,1000 Ward Street,Martinez,CA,94553,713,695,,large
+Contra Costa County Sheriffs Office,Marsh Creek Detention Facility,County,12000 Marsh Creek Road,Clayton,CA,94517,128,188,,small
+Contra Costa County Sheriffs Office,West County Detention Facility,County,5555 Giant Highway,Richmond,CA,94806,1096,1096,,large
+Del Norte County Sheriff's Office,Del Norte Co. Jail,County,650 5th Steet,Crescent,CA,95531,,120,,small
+El Dorado County Sheriffs Office,El Dorado County Jail,County,300 Forni  Road,Placerville,CA,95667,291,311,,large
+El Dorado County Sheriffs Office,El Dorado County - South Lake Tahoe Jail,County,1051 Al Tahoe Boulevard,South Lake Tahoe,CA,96150,125,158,,small
+Fresno County Sheriff Coroners Office,Fresno County Jail,County,1225 M Street,Fresno,CA,93721,3291,3291,,large
+Glenn County Sheriffs Office,Glenn County Jail,County,141 South Lassen Street,Willows,CA,95988,144,144,,small
+Humboldt County Sheriffs Office,Humboldt County Correctional Facility,County,826 4th Street,Eureka,CA,95501,417,411,,large
+Imperial County Sheriff’s Office,Imperial County Jail,County,1328 Sperber Road,El Centro,CA,92243,,612,,large
+Inyo County Sheriffs Office,Inyo County Jail,County,550 S Clay Street,Independence,CA,93526,96,96,,small
+Kern County Sheriffs Office,Kern County Central Receiving Facility,County,1415 Truxtun Avenue,Bakersfield,CA,93301,292,292,,large
+Kern County Sheriffs Office,Kern County Lerdo Pre-Trial Facility,County,17695 Industrial Farm Road,Bakersfield,CA,93308,1344,1362,,large
+Kern County Sheriffs Office,Kern County Lerdo Maximum-Medium,County,17645 Industrial Farm Road,Bakersfield,CA,93308,408,416,,large
+Kings County Sheriffs Office,Kings County Branch Jail,County,690 East Drive,Handford,CA,93230,,203,,small
+Kings County Sheriffs Office,Kings County Jail,County,1570 Kings County Drive,Handford,CA,93230,637,373,,large
+Lake County Sheriffs Office,Lake County Hill Road Correctional Facility,County,4913 Helbush Drive,Lakeport,CA,95453,286,286,,large
+Lassen County Adult Detention Facility,Lassen County Jail,County,1405 Sheriff Cady Lane,Susanville,CA,96130,213,156,,small
+Los Angeles County Sheriffs Department,Pitchess Detention Center - South,County,29330 The Old Road,Castaic,CA,91384,1516,1606,,large
+Los Angeles County Sheriffs Department,Pitchess Detention Center - East,County,29310 The Old Rd,Castaic,CA,91384,1734,1944,,large
+Los Angeles County Sheriffs Department,Los Angeles County - Mens Central Jail,County,441 Bauchet Street,Los Angeles,CA,90012,5188,5451,,large
+Los Angeles County Sheriffs Department,Los Angeles County - Century Regional Detention Facility,County,11705 South Alameda Street,Lynwood,CA,90262,2231,2474,,large
+Los Angeles County Sheriffs Department,Los Angeles County - North County Correctional Facility,County,29340 The Old Road,Castaic,CA,91384,4344,4294,,large
+Los Angeles County Sheriffs Department,Los Angeles County - Twin Towers Correctional Facility,County,450 Bauchet Street,Los Angeles,CA,90012,3864,4715,,large
+Los Angeles County Sheriffs Department,Pitchess Detention Center- North,County,29320 The Old Road,Castaic,CA,91384,1600,1888,,large
+Los Angeles County Sheriffs Department,Los Angeles County Inmate Reception Center,County,450 Bauchet Street,Los Angeles,CA,90012,,240,,small
+Madera County Department of Corrections,Madera County Jail,County,14191 Road 28,Madera,CA,93638,564,,,large
+Marin County Sheriffs Office,Marin County Jail,County,13 Peter Behr Drive,San Rafael,CA,94903,376,376,,large
+Mariposa County Sheriffs Office,Mariposa County Jail,County,5379 Highway 49 North,Mariposa,CA,95338,58,58,,small
+Mendocino County Sheriffs Office,Mendocino County Jail,County,951 Low Gap Road,Ukiah,CA,95482,296,300,,large
+Merced County Sheriffs Office,MercedCountyJail,County,700 West 22nd Street,Merced,CA,95340,170,189,,small
+Merced County Sheriffs Office,John Latorraca Correctional Center,County,2584 West Sandy Mush Road,Merced,CA,95341,576,564,,large
+Modoc County Sheriffs Office,Modoc County Detention Center,County,102 South Court Street,Alturas,CA,96101,43,46,,small
+Mono County Sheriffs Office,Mono Co. Jail,County,25 Emigrant Street,Bridgeport,CA,93517,,48,,small
+Monterey County Sheriffs Office,Monterey County Jail,County,1410 Natividad Road,Salinas,CA,93906,825,825,,large
+Napa County Department of Corrections,Napa County Jail,County,1125 Third Street,Napa,CA,94559,276,264,,large
+Nevada County Sheriff’s Office,Nevada Co. - Truckee Jail,County,10879 Donner Pass Road,Truckee,CA,96160,,11,,small
+Nevada County Sheriff’s Office,Nevada Co. - Wayne Brown Corr. Fac.,County,925 Maidu Ave,Nevada City,CA,95959,,283,,large
+Orange County Sheriffs Department,Orange County James Musick Facility,County,13502 Musick Road,Irvine,CA,92618,713,1783,,large
+Orange County Sheriffs Department,Orange County Theo Lacy Facility,County,501 The City Drive South,Orange,CA,92868,2480,53,,large
+Orange County Sheriffs Department,Orange County Jails - Intake/Release Center,County,550 North Flower Boulevard,Santa Ana,CA,92703,407,38,,small
+Orange County Sheriffs Department,Mens Facility,County,550 North Flower Boulevard,Santa Ana,CA,92703,1219,71,,large
+Orange County Sheriffs Department,Womens Facility,County,550 North Flower Boulevard,Santa Ana,CA,92703,274,149,,small
+Placer County Sheriffs  Office,South Placer Jail,County,11801 Go For Broke Road,Roseville,CA,95678,,,60,small
+Placer County Sheriffs Office,Auburn Jail,County,2775 Richardson Drive,Auburn,CA,95603,,,492,large
+Plumas County Sheriffs Correctional Facility,Plumas County Sheriffs Correctional Center,County,50 Abernathy Lane,Quincy,CA,95971,67,67,,small
+Riverside County Sheriffs Department,Cois M. Byrd Detention Center,County,30755-B Auld Road,Murrieta,CA,92563,1142,,,large
+Riverside County Sheriffs Department,Blythe Jail,County,260 North Spring Street,Blythe,CA,92225,79,79,,small
+Riverside County Sheriffs Department,Indio Jail,County,46057 Oasis Street,Indio,CA,92201,238,240,,small
+Riverside County Sheriffs Department,Robert Presley Detention Center,County,4000 Orange Street,Riverside,CA,92501,760,752,,large
+Riverside County Sheriffs Department,Larry D. Smith Correctional Facility,County,1627 South Hargrave Street,Banning,CA,92220,1458,,,large
+Sacramento County Sheriffs Department - Main Jail,Sacramento County Main Jail,County,651 I Street,Sacramento,CA,95814,2432,2432,,large
+Sacramento County Sheriffs Office - Rio Cosumnes Correctional Center (RCCC),Rio Cosumnes Correctional Center (RCCC),County,12500 Bruceville Road,Elk Grove,CA,95757,1625,2613,,large
+San Benito County Sheriffs Office,San Benito County Jail,County,710 Flynn Road,Hollister,CA,95023,142,142,,small
+San Bernardino County Sheriff-Coroner Department,San Bernardino County W. Valley Detention Center,County,9500 Etiwanda Avenue,Rancho Cucamonga,CA,91739,3315,,,large
+San Bernardino County Sheriff-Coroner Department,San Bernardino County Glen Helen Rehab Center,County,18000 Institution Road,Devore,CA,92407,1356,,,large
+San Bernardino County Sheriff-Coroner Department,San Bernardino County Central Detention Center,County,630 East Rialto Avenue,San Bernardino,CA,92415,921,,,large
+San Bernardino County Sheriff-Coroner Department,High Desert Detention Center,County,948 Commerce Way,Adelanto,CA,92301,2134,,,large
+San Diego County Sheriffs Department,San Diego County George F. Bailey Detention Facility,County,"446 Alta Road, Suite 5300",San Diego,CA,92158,1380,1380,,large
+San Diego County Sheriffs Department,San Diego County East Mesa Reentry Facility,County,"446 Alta Road, Suite 5200",San Diego,CA,92158,768,360,,large
+San Diego County Sheriffs Department,San Diego County South Bay Detention Facility,County,500 Third Avenue,Chula Vista,CA,91910,386,386,,large
+San Diego County Sheriffs Department,San Diego County Vista Detention Facility,County,"325 South Melrose Drive, Suite 200",Vista,CA,92081,807,825,,large
+San Diego County Sheriffs Department,San Diego County Las Colinas Detention and Reentry  Facility,County,451 Riverview Parkway,Santee,CA,92071,1216,432,,large
+San Diego County Sheriffs Department,San Diego Jail,County,1173 Front Street,San Diego,CA,92101,946,,,large
+San Diego County Sheriffs Department,San Diego County Detention Facility 8,County,"446 Alta Road, Suite 5300",San Diego,CA,92158,200,200,,small
+San Francisco Sheriffs Department,San Francisco Jail #5,County,1 Moreland Drive,San Bruno,CA,94066,768,768,,large
+San Francisco Sheriffs Department,San Francisco Jail #4,County,"850 Bryant Street; Hall of Justice, 7th Floor",San Francisco,CA,94103,402,402,,large
+San Francisco Sheriffs Department,San Francisco Jail #2,County,425 7th Street,San Francisco,CA,94103,392,392,,large
+San Joaquin County Sheriffs Office,San Joaquin County Jail,County,7000 Michael Canlis Boulevard,French Camp,CA,95231,1550,1450,,large
+San Luis Obispo County Sheriffs Office,San Luis Obispo County Jail,County,1585 Kansas Avenue,San Luis Obispo,CA,93405,797,589,,large
+San Mateo County Sheriffs Office,San Mateo County Maguire Correctional Facility,County,300 Bradford Street,Redwood City,CA,94063,528,688,,large
+San Mateo County Sheriffs Office,Maple Street Correctional Center,County,1300 Maple Street,Redwood City,CA,94063,832,,,large
+Santa Barbara County Sheriffs Office,Santa Barbara County Jails,County,4436 Calle Real,Santa Barbara,CA,93110,819,815,,large
+Santa Clara County Sheriffs Office,Santa Clara County Jail,County,150 West Hedding Street,San Jose,CA,95110,854,1361,,large
+Santa Clara County Sheriffs Office,Elmwood Complex,County,701 South Abel Street,Milpitas,CA,95035,3079,2481,,large
+Santa Cruz County Sheriffs Office,Santa Cruz County - Rountree Lane Medium Security Facility,County,100 Rountree Lane,Watsonville,CA,95076,143,115,,small
+Santa Cruz County Sheriffs Office,Santa Cruz County Main Jail and Womens Facility,County,259 Water Street,Santa Cruz,CA,95060,351,386,,large
+Shasta County Sheriffs Office,Shasta County Jail,County,1655 West Street,Redding,CA,96001,484,342,,large
+Sierra County Sheriff's Office,Sierra County Jail,County,100 Courthouse Square,Downieville,CA,95936,,14,,small
+Siskiyou County Sheriffs Department,Siskiyou County Jail,County,315 South Oregon Street,Yreka,CA,96097,104,104,,small
+Solano County Sheriffs Office,Solano County - Justice Center Detention Facility,County,"500 Union Avenue, Suite 100",Fairfield,CA,94533,712,702,,large
+Solano County Sheriffs Office,Claybank Detention Facility,County,2500 Claybank Road,Fairfield,CA,94533,358,,,large
+Solano County Sheriffs Office,Stanton Correctional Facility,County,2450 Claybank Road,Fairfield,CA,94533,365,,,large
+Sonoma County Sheriffs Office,Sonoma County Main Adult Detention Facility,County,2777 Ventura Avenue,Santa Rosa,CA,95403,916,916,,large
+Sonoma County Sheriffs Office,Sonoma County North Detention Facility,County,2254 Ordinance Road,Santa Rosa,CA,95403,557,561,,large
+Stanislaus County Sheriffs Department,Stanislaus County Public Safety Center,County,200 East Hackett Road,Modesto,CA,95358,1470,534,,large
+Sutter County Sheriffs Office,Sutter County Jail,County,1077 Civic Center Boulevard,Yuba City,CA,95993,395,352,,large
+Tehama County Sheriffs Office,Tehama County Jail,County,502 Oak Street,Red Bluff,CA,96080,191,227,,small
+Trinity County Sheriffs Office,Trinity County Jail,County,101 Memorial Drive,Weaverville,CA,96093,53,53,,small
+Tulare County Sheriffs Office,Tulare County Main Jail,County,2404 West Burrel Avenue,Visalia,CA,93291,268,268,,large
+Tulare County Sheriffs Office,Bob Wiley Detention Facility,County,36712 Road 112,Visalia,CA,93291,702,712,,large
+Tulare County Sheriffs Office,Adult Pretrial Facility,County,36550 Road 112,Visalia,CA,93291,384,384,,large
+Tulare County Sheriffs Office,Mens Correctional Facility,County,36168 Road 112,Visalia,CA,93291,366,366,,large
+Tuolumne County Sheriffs Office,Tuolumne County Jail,County,175 Yaney Street,Sonora,CA,95370,147,148,,small
+Ventura County Sheriffs Office,Ventura County Jail - Todd Road,County,600 South Todd Road,Santa Paula,CA,93060,796,782,,large
+Ventura County Sheriffs Office,Ventura County East Valley Jail,County,2101 East Olsen Road,Thousand Oaks,CA,91360,31,31,,small
+Ventura County Sheriffs Office,Pretrial Detention Facility (PTDF),County,800 South Victoria Avenue,Ventura,CA,93009,823,793,,large
+Yolo County Sheriffs Office,Monroe Detention Complex,County,140A Tony Diaz Way,Woodland,CA,95776,,392,,large
+Yuba County Sheriffs Office,Yuba County Jail,County,215 5th Street,Marysville,CA,95901,426,428,,large

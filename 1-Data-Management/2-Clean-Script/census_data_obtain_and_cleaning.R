@@ -20,6 +20,7 @@ vars_b <- c(
   unemployed = "B23025_005",
   median_hh_income = "B19013_001",
   median_age = "B01002A_001",
+  quarter_group_pop = "B26001_001",
   
   # Health insurance - total population by age/sex
   m_19_25 = "B27001_009",
@@ -72,7 +73,8 @@ dt_wide[, `:=`(
   
   pct_black = (black_pop / total_pop) * 100,
   pct_hispanic = (hispanic_pop / total_pop) * 100,
-  unemployment_rate = (unemployed / labor_force) * 100
+  unemployment_rate = (unemployed / labor_force) * 100,
+  quarter_group_rate = (quarter_group_pop / total_pop)
 )]
 
 # Calculate percent uninsured
@@ -83,7 +85,7 @@ head(dt_wide[, .(GEOID, total_pop_19_64, total_uninsured, pct_uninsured)])
 
 # Select final columns
 final_census_dt <- dt_wide[, .(GEOID, NAME, total_pop, pct_black, pct_hispanic, unemployment_rate,
-                               median_hh_income, pct_uninsured, median_age)]
+                               median_hh_income, pct_uninsured, median_age, quarter_group_rate)]
 
 # Join urbanicity data and population density data
 load(here("1-Data-Management", "1-Dataset","ICPSR_urbannicity_2010_tract.rda"))

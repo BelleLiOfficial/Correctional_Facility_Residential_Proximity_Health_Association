@@ -1,13 +1,13 @@
-RUNAME,name,type,address,city,state,zip_code,rate_capacity_2019,rate_capacity_2013,rate_capacity_manual,size_class
-Alameda County Sheriffs Office,Alamty Santa Rita Jail: Rehabilitation Facility,County,5325 Broder Boulevard,Dublin,CA,94568,3489,4000,,large
-Amador County Sheriffs Office,Amador County Jail,County,700 Court Street,Jackson,CA,95642,76,76,,small
-Butte County Sheriffs Office,Butte County Jail,County,35 County Center Drive,Oroville,CA,95965,614,613,,large
-Calaveras County Sheriffs Office,Calaveras County Jail,County,1045 Jeff Tuttle Drive,San Andreas,CA,95249,100,65,,small
-Colusa County Sheriffs Office,Colusa County Jail,County,929 Bridge Street,Colusa,CA,95932,92,92,,small
-Contra Costa County Sheriffs Office,Main Detention Center,County,1000 Ward Street,Martinez,CA,94553,713,695,,large
-Contra Costa County Sheriffs Office,Marsh Creek Detention Facility,County,12000 Marsh Creek Road,Clayton,CA,94517,128,188,,small
-Contra Costa County Sheriffs Office,West County Detention Facility,County,5555 Giant Highway,Richmond,CA,94806,1096,1096,,large
-Del Norte County Sheriff's Office,Del Norte Co. Jail,County,650 5th Steet,Crescent,CA,95531,,120,,small
+authority,name,City,address,city,state,zip_code,rate_capacity_2019,rate_capacity_2013,rate_capacity_manual,size_class
+Alameda County Sheriffs Office,Alamty Santa Rita Jail: Rehabilitation Facility,City,5325 Broder Boulevard,Dublin,CA,94568,3489,4000,,large
+Amador County Sheriffs Office,Amador County Jail,City,700 Court Street,Jackson,CA,95642,76,76,,small
+Butte County Sheriffs Office,Butte County Jail,City,35 County Center Drive,Oroville,CA,95965,614,613,,large
+Calaveras County Sheriffs Office,Calaveras County Jail,City,1045 Jeff Tuttle Drive,San Andreas,CA,95249,100,65,,small
+Colusa County Sheriffs Office,Colusa County Jail,City,929 Bridge Street,Colusa,CA,95932,92,92,,small
+Contra Costa County Sheriffs Office,Main Detention Center,City,1000 Ward Street,Martinez,CA,94553,713,695,,large
+Contra Costa County Sheriffs Office,Marsh Creek Detention Facility,City,12000 Marsh Creek Road,Clayton,CA,94517,128,188,,small
+Contra Costa County Sheriffs Office,West County Detention Facility,City,5555 Giant Highway,Richmond,CA,94806,1096,1096,,large
+Del Norte County Sheriff's Office,Del Norte Co. Jail,City,650 5th Steet,Crescent,CA,95531,,120,,small
 El Dorado County Sheriffs Office,El Dorado County Jail,County,300 Forni  Road,Placerville,CA,95667,291,311,,large
 El Dorado County Sheriffs Office,El Dorado County - South Lake Tahoe Jail,County,1051 Al Tahoe Boulevard,South Lake Tahoe,CA,96150,125,158,,small
 Fresno County Sheriff Coroners Office,Fresno County Jail,County,1225 M Street,Fresno,CA,93721,3291,3291,,large
@@ -29,13 +29,13 @@ Los Angeles County Sheriffs Department,Los Angeles County - Century Regional Det
 Los Angeles County Sheriffs Department,Los Angeles County - North County Correctional Facility,County,29340 The Old Road,Castaic,CA,91384,4344,4294,,large
 Los Angeles County Sheriffs Department,Los Angeles County - Twin Towers Correctional Facility,County,450 Bauchet Street,Los Angeles,CA,90012,3864,4715,,large
 Los Angeles County Sheriffs Department,Pitchess Detention Center- North,County,29320 The Old Road,Castaic,CA,91384,1600,1888,,large
-Long Beach Police Department,Long Beach City Jail,City,400 W Broadway,Long Beach,CA,90802,212,195,,small
-"Montebello Police Department City Jail- Geo Group, Inc.","Montebello City Jail - Geo Group, Inc.",City,1600 West Beverly Boulevard,Montebello,CA,90640,19,20,,small
-Alhambra Police Department,"Alhambra City Jail-Corr. Systems, Inc.",City,211 S First Street,Alhambra,CA,91801,,44,,small
-Glendale Police Department,Glendale City Jail,City,131 North Isabel Street,Glendale,CA,91206,,105,,small
+Long Beach Police Department,Long Beach City Jail,County,400 W Broadway,Long Beach,CA,90802,212,195,,small
+"Montebello Police Department City Jail- Geo Group, Inc.","Montebello City Jail - Geo Group, Inc.",County,1600 West Beverly Boulevard,Montebello,CA,90640,19,20,,small
+Alhambra Police Department,"Alhambra City Jail-Corr. Systems, Inc.",County,211 S First Street,Alhambra,CA,91801,,44,,small
+Glendale Police Department,Glendale City Jail,County,131 North Isabel Street,Glendale,CA,91206,,105,,small
 Los Angeles County Sheriffs Department,Los Angeles County Inmate Reception Center,County,450 Bauchet Street,Los Angeles,CA,90012,,240,,small
-Monterey Park Police Department,Monterey Park City Jail,City,320 West Newmark Avenue,Monterey Park,CA,91754,,24,,small
-Whittier Police Department,Whittier Police Jail,City,13200 Penn Street,Whittier,CA,90602,,31,,small
+Monterey Park Police Department,Monterey Park City Jail,County,320 West Newmark Avenue,Monterey Park,CA,91754,,24,,small
+Whittier Police Department,Whittier Police Jail,County,13200 Penn Street,Whittier,CA,90602,,31,,small
 Madera County Department of Corrections,Madera County Jail,County,14191 Road 28,Madera,CA,93638,564,,,large
 Marin County Sheriffs Office,Marin County Jail,County,13 Peter Behr Drive,San Rafael,CA,94903,376,376,,large
 Mariposa County Sheriffs Office,Mariposa County Jail,County,5379 Highway 49 North,Mariposa,CA,95338,58,58,,small
@@ -50,13 +50,13 @@ Nevada County Sheriff’s Office,Nevada Co. - Truckee Jail,County,10879 Donner P
 Nevada County Sheriff’s Office,Nevada Co. - Wayne Brown Corr. Fac.,County,925 Maidu Ave,Nevada City,CA,95959,,283,,large
 Orange County Sheriffs Department,Orange County James Musick Facility,County,13502 Musick Road,Irvine,CA,92618,713,1783,,large
 Orange County Sheriffs Department,Orange County Theo Lacy Facility,County,501 The City Drive South,Orange,CA,92868,2480,53,,large
-Orange County Sheriffs Department,Orange County Jails - Intake/Release Center,County,550 North Flower Boulevard,Santa Ana,CA,92703,407,38,,small
+Orange County Sheriffs Department,Orange County Jails - Intake/Release Center,County,550 North Flower Boulevard,Santa Ana,CA,92703,407,38,,large
 Orange County Sheriffs Department,Mens Facility,County,550 North Flower Boulevard,Santa Ana,CA,92703,1219,71,,large
 Orange County Sheriffs Department,Womens Facility,County,550 North Flower Boulevard,Santa Ana,CA,92703,274,149,,small
-Huntington Beach Police Department,Huntington Beach City Jail,City,2000 Main Street,Huntington Beach,CA,92648,79,,,small
-Newport Beach Police Department,Newport Beach City Jail,City,870 Santa Barbara Drive,Newport Beach,CA,92660,27,,,small
-Santa Ana Police Department,Santa Ana Jail,City,62 Civic Center Plaza,Santa Ana,CA,92702,504,512,,large
-Seal Beach Police Department Detention Center,Seal Beach Detention Facility,City,913 Seal Beach Boulevard,Seal Beach,CA,90740,30,30,,small
+Huntington Beach Police Department,Huntington Beach City Jail,County,2000 Main Street,Huntington Beach,CA,92648,79,,,small
+Newport Beach Police Department,Newport Beach City Jail,County,870 Santa Barbara Drive,Newport Beach,CA,92660,27,,,small
+Santa Ana Police Department,Santa Ana Jail,County,62 Civic Center Plaza,Santa Ana,CA,92702,504,512,,large
+Seal Beach Police Department Detention Center,Seal Beach Detention Facility,County,913 Seal Beach Boulevard,Seal Beach,CA,90740,30,30,,small
 Placer County Sheriffs  Office,South Placer Jail,County,11801 Go For Broke Road,Roseville,CA,95678,,,60,small
 Placer County Sheriffs Office,Auburn Jail,County,2775 Richardson Drive,Auburn,CA,95603,,,492,large
 Plumas County Sheriffs Correctional Facility,Plumas County Sheriffs Correctional Center,County,50 Abernathy Lane,Quincy,CA,95971,67,67,,small
@@ -79,7 +79,7 @@ San Diego County Sheriffs Department,San Diego County Vista Detention Facility,C
 San Diego County Sheriffs Department,San Diego County Las Colinas Detention and Reentry  Facility,County,451 Riverview Parkway,Santee,CA,92071,1216,432,,large
 San Diego County Sheriffs Department,San Diego Jail,County,1173 Front Street,San Diego,CA,92101,946,,,large
 San Diego County Sheriffs Department,San Diego County Detention Facility 8,County,"446 Alta Road, Suite 5300",San Diego,CA,92158,200,200,,small
-U.S. Marshals Service,Western Region Detention Facility,Federal,220 West C Street,San Diego,CA,92101,,760,,large
+U.S. Marshals Service,Western Region Detention Facility,County,220 West C Street,San Diego,CA,92101,,760,,large
 San Francisco Sheriffs Department,San Francisco Jail #5,County,1 Moreland Drive,San Bruno,CA,94066,768,768,,large
 San Francisco Sheriffs Department,San Francisco Jail #4,County,"850 Bryant Street; Hall of Justice, 7th Floor",San Francisco,CA,94103,402,402,,large
 San Francisco Sheriffs Department,San Francisco Jail #2,County,425 7th Street,San Francisco,CA,94103,392,392,,large
@@ -112,7 +112,7 @@ Tuolumne County Sheriffs Office,Tuolumne County Jail,County,175 Yaney Street,Son
 Ventura County Sheriffs Office,Ventura County Jail - Todd Road,County,600 South Todd Road,Santa Paula,CA,93060,796,782,,large
 Ventura County Sheriffs Office,Ventura County East Valley Jail,County,2101 East Olsen Road,Thousand Oaks,CA,91360,31,31,,small
 Ventura County Sheriffs Office,Pretrial Detention Facility (PTDF),County,800 South Victoria Avenue,Ventura,CA,93009,823,793,,large
-Yolo County Sheriffs Office,Monroe Detention Complex,County,140A Tony Diaz Way,Woodland,CA,95776,,392,,large
-Yuba County Sheriffs Office,Yuba County Jail,County,215 5th Street,Marysville,CA,95901,426,428,,large
+Yolo County Sheriffs Office,Monroe Detention Complex,Federal,140A Tony Diaz Way,Woodland,CA,95776,,392,,large
+Yuba County Sheriffs Office,Yuba County Jail,Federal,215 5th Street,Marysville,CA,95901,426,428,,large
 Federal Beaura of Prisons,MDC Los Angeles,Federal,535 N Alameda Street,Los Angeles,CA,90012,,,937,large
-Federal Beaura of Prisons,MCC San Diego,Federal,808 Union Street,San Diego,CA,92101,,,529,large
+Federal Beaura of Prisons,MCC San Diego,type,808 Union Street,San Diego,CA,92101,,,529,large

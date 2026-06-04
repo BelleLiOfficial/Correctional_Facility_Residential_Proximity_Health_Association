@@ -29,3 +29,10 @@ CA_jail_2015_2017_rate_capacity_updated[is.na(size_class),
 
 fwrite(CA_jail_2015_2017_rate_capacity_updated, "1-Data-Management/1-Dataset/CA_jail_2015_2017_capacity_classified.csv")
 
+#Filter to large county jails only
+CA_large_county_jail_2015_2017 <- CA_jail_2015_2017_rate_capacity_updated[size_class == "large" & type == "County"]
+fwrite(CA_large_county_jail_2015_2017, "1-Data-Management/1-Dataset/CA_large_county_jail_2015_2017.csv")
+
+# Excluding federal jails and city jails
+CA_county_jail_only_2015_2017 <- CA_jail_2015_2017_rate_capacity_updated[type == "County"]
+fwrite(CA_county_jail_only_2015_2017, "1-Data-Management/1-Dataset/CA_county_jail_only_2015_2017.csv")

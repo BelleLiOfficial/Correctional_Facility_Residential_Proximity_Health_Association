@@ -19,4 +19,4 @@ fwrite(CA_jail_2013_rate,  "1-Data-Management/1-Dataset/CA_jail_2013_rate_capaci
 # CA_Jail_2015_2017 filter to only jail RUNNAME, name, type, address, city, state, zip_code, GEOID, and rate capacity
 CA_jail_2015_2017_rate <- CA_Jail_2015_2017[, .(RUNAME, name, type, address, city, state, zip_code, GID, RATED)]
 setnames(CA_jail_2015_2017_rate, "RATED", "rate_capacity_2019")
-fwrite(CA_jail_2015_2017_rate,  "1-Data-Management/1-Dataset/CA_jail_2015_2017_rate_capacity")
+fwrite(CA_jail_2015_2017_rate,  "1-Data-Management/1-Dataset/CA_jail_2015_2017_capacity_classified")
