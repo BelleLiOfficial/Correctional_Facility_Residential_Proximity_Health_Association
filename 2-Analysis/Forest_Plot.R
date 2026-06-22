@@ -74,7 +74,7 @@ ggplot(dt, aes(
     position  = position_dodge(width = 0.6)
   ) +
   geom_point(
-    size     = 3.5,
+    size     = 4,
     position = position_dodge(width = 0.6)
   ) +
   # ── Exponentiated coefficient labels above each point ──────────────────────
@@ -83,7 +83,7 @@ ggplot(dt, aes(
     position = position_dodge(width = 0.6),
     vjust    = -0.9,       # sit just above the point
     hjust    = 0.5,
-    size     = 4,
+    size     = 5,
     fontface = "bold",
     show.legend = FALSE
   ) +
@@ -103,15 +103,14 @@ ggplot(dt, aes(
   labs(
     x       = "Adjusted Rate Ratio (95% CI)",
     y       = "Buffer Radius",
-    title   = "Residential Proximity to Carceral Facility and Asthma ED Visit Rates per 10,000 (age-standardized): Covariate-Adjusted"
-  ) +
-  theme_bw(base_size = 14) +
+    ) +
+  theme_bw(base_size = 16) +
   theme(
     panel.grid.major.y = element_blank(),
-    strip.text.x       = element_text(face = "bold", size = 13),
-    strip.text.y.left  = element_text(face = "bold", size = 12, angle = 90),
-    plot.caption       = element_text(size = 11, colour = "grey25", hjust = 0),
+    strip.text.x       = element_text(face = "bold", size = 14),
+    strip.text.y       = element_text(face = "bold", size = 14),
+    axis.text.y        = element_text(size = 14),
     plot.title         = element_text(size = 15, face = "bold")
   )
 
-ggsave("3-Figures/forest_plot_poster.png", width = 14, height = 12, dpi = 300, bg = "white")
+ggsave("3-Figures/forest_plot_poster.png", width = 10, height = 10, dpi = 300, bg = "white")

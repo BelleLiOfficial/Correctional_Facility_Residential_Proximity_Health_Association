@@ -78,8 +78,6 @@ ggplot() +
     plot.margin     = margin(10, 10, 10, 10)
   )
 
-ggsave("ca_facilities_map.png", width = 7, height = 9, dpi = 300)
-
 # ── Load asthma data ──────────────────────────────────────────────────────────
 
 asthma <- fread("1-Data-Management/1-Dataset/asthma_enviro.csv")
@@ -120,21 +118,20 @@ ggplot() +
     data = facilities_coords,
     aes(x = X, y = Y, shape = facility_type),
     color = "transparent",
-    size = 2, stroke = 0, alpha = 0.4, na.rm = TRUE
+    size = 6, stroke = 0, alpha = 0.4, na.rm = TRUE
   ) +
   # Facility ring layer
   geom_point(
     data = facilities_coords,
     aes(x = X, y = Y, shape = facility_type),
     color = "black",
-    fill = NA, size = 2, stroke = 0.8
+    fill = NA, size = 5.6, stroke = 1.8
   ) +
   scale_shape_manual(
     values = c("County Jail" = 21, "State Prison" = 24),
     name = NULL
   ) +
   coord_sf(crs = 4326) +
-  labs(title = "California State Prisons and County Jails with Asthma ED Visit Rates at Census Tract Level") +
   theme_void() +
   theme(
     plot.title      = element_text(face = "bold", size = 13, hjust = 0.5, margin = margin(b = 6)),
@@ -143,4 +140,4 @@ ggplot() +
     plot.margin     = margin(10, 10, 10, 10)
   )
 
-ggsave("4-Tables/ca_facilities_asthma_map.pdf", width = 11, height = 9, dpi = 300)
+ggsave("3-Figures/ca_facilities_asthma_map.png", width = 20, height = 20, dpi = 300)

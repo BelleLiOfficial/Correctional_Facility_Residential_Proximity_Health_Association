@@ -22,9 +22,9 @@ CA_CF_final$urban_diy <- factor(CA_CF_final$urban_diy,
 CA_CF_final[, cleanup_sites_log := log10(cleanup_sites+ 1)]
 
 # Define predictor variables
-predictors <- c("ACCESS2_CrudePrev", "pct_black", "unemployment_rate", "median_hh_income", 
-                "HPSA", "cleanup_sites_log",
-                "incarceration_rate", "NEAR_DIST")
+predictors <- c("ACCESS2_CrudePrev", "pct_black", "unemployment_rate", "median_hh_income",
+                "POP_DENSITY", "HPSA", "cleanup_sites_log", "incarceration_rate",
+                "NEAR_DIST", "ozone_100", "pm2.5", "dieselpm", "asthma_ed_visi")
 
 # 1. Correlation matrices ----
 

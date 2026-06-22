@@ -7,6 +7,7 @@ library(spatialreg)
 library(conleyreg)
 library(modelsummary)
 library(flextable)
+library(geodist)
 
 
 # Moran's I test 
@@ -26,7 +27,7 @@ prox <- c("near_jail_half","near_jail_one","near_jail_two",
 cov  <- c("ACCESS2_CrudePrev","pct_black","unemployment_rate","median_hh_income",
           "urban_diy","quintile","HPSA","cleanup_sites_log","incarceration_rate","NEAR_DIST")
 
-sf_dat <- merge(tracts("CA", year = 2017, cb = TRUE), CA_CF_final, by = "GEOID")
+sf_dat <- merge(tracts("CA", year = 2017, cb = FALSE), CA_CF_final, by = "GEOID")
 sf_dat <- sf_dat[complete.cases(st_drop_geometry(sf_dat)[, c("asthma_ed_visit", prox, cov)]), ]
 
 lw <- nb2listw(poly2nb(sf_dat, queen = TRUE), zero.policy = TRUE)
