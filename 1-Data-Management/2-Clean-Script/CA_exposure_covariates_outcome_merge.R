@@ -112,8 +112,5 @@ plot_table <- plot_table[, .(rated_capacity_estimate = sum(rated_capacity_estima
 plot_table <- plot_table[CA_SES, on = "GEOID", nomatch = NULL]
 plot(plot_table$total_pop,plot_table$rated_capacity_estimate)
 
-# Remove the imprisonment tracts from the table
-CA_CF_final <- CA_CF_combine[imprisonment_tract == 0]
-
-# Save CA_CF_final
-fwrite(CA_CF_final, here("1-Data-Management/1-Dataset/","CA_CF_MLR_ready.csv"))
+# Save CA_CF_combine
+fwrite(CA_CF_combine, here("1-Data-Management/1-Dataset/","CA_CF_MLR_ready.csv"))

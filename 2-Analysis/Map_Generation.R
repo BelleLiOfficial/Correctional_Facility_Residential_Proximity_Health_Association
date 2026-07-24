@@ -19,6 +19,11 @@ prisons[, facility_type := "State Prison"]
 
 facilities <- rbindlist(list(jails, prisons), fill = TRUE)
 
+asthma <- fread("1-Data-Management/1-Dataset/asthma_enviro.csv")
+
+# Pad GEOID back to 11 characters with leading zero
+asthma[, GEOID := sprintf("%011.0f", as.numeric(GEOID))]
+
 # Convert to sf
 facilities_sf <- st_as_sf(facilities, coords = c("POINT_X", "POINT_Y"), crs = 4326)
 
@@ -27,63 +32,6 @@ facilities_sf <- st_as_sf(facilities, coords = c("POINT_X", "POINT_Y"), crs = 43
 ca_state    <- states(cb = TRUE)
 ca_state    <- ca_state[ca_state$STUSPS == "CA", ]
 ca_state    <- st_transform(ca_state, 4326)
-
-# ── Map ───────────────────────────────────────────────────────────────────────
-
-# Extract coordinates as columns for geom_point
-facilities_coords <- cbind(
-  st_drop_geometry(facilities_sf),
-  st_coordinates(facilities_sf)
-)
-setDT(facilities_coords)
-
-ggplot() +
-  geom_sf(data = ca_state, fill = "grey96", color = "grey30", linewidth = 0.5) +
-  # Layer 1: transparent fill via geom_point
-  geom_point(
-    data = facilities_coords,
-    aes(x = X, y = Y, fill = facility_type, shape = facility_type),
-    color = "transparent",
-    size = 2,
-    stroke = 0,
-    alpha = 0.4
-  ) +
-  # Layer 2: opaque ring via geom_point
-  geom_point(
-    data = facilities_coords,
-    aes(x = X, y = Y, shape = facility_type),
-    color = "black",
-    fill = NA,
-    size = 2,
-    stroke = 0.9
-  ) +
-  scale_fill_manual(
-    values = c("County Jail" = "#2471a3", "State Prison" = "#c0392b"),
-    name = NULL
-  ) +
-  scale_shape_manual(
-    values = c("County Jail" = 21, "State Prison" = 24),
-    name = NULL
-  ) +
-  coord_sf(crs = 4326) +
-  labs(
-    title   = "California State Prisons and County Jails",
-  ) +
-  theme_void() +
-  theme(
-    plot.title      = element_text(face = "bold", size = 13, hjust = 0.5, margin = margin(b = 6)),
-    plot.caption    = element_text(size = 7, color = "grey50", hjust = 0.5, margin = margin(t = 8)),
-    legend.position = "bottom",
-    legend.text     = element_text(size = 10),
-    plot.margin     = margin(10, 10, 10, 10)
-  )
-
-# ── Load asthma data ──────────────────────────────────────────────────────────
-
-asthma <- fread("1-Data-Management/1-Dataset/asthma_enviro.csv")
-
-# Pad GEOID back to 11 characters with leading zero
-asthma[, GEOID := sprintf("%011.0f", as.numeric(GEOID))]
 
 # ── Get CA census tracts from tigris and merge ────────────────────────────────
 
@@ -113,19 +61,12 @@ ggplot() +
   ggnewscale::new_scale_fill() +
   # State border
   geom_sf(data = ca_state, fill = NA, color = "grey30", linewidth = 0.5) +
-  # Facility fill layer
-  geom_point(
-    data = facilities_coords,
-    aes(x = X, y = Y, shape = facility_type),
-    color = "transparent",
-    size = 6, stroke = 0, alpha = 0.4, na.rm = TRUE
-  ) +
   # Facility ring layer
   geom_point(
     data = facilities_coords,
     aes(x = X, y = Y, shape = facility_type),
     color = "black",
-    fill = NA, size = 5.6, stroke = 1.8
+    fill = NA, size = 2.2, stroke = 0.75
   ) +
   scale_shape_manual(
     values = c("County Jail" = 21, "State Prison" = 24),
@@ -134,10 +75,21 @@ ggplot() +
   coord_sf(crs = 4326) +
   theme_void() +
   theme(
-    plot.title      = element_text(face = "bold", size = 13, hjust = 0.5, margin = margin(b = 6)),
-    legend.position = "right",
-    legend.text     = element_text(size = 9),
-    plot.margin     = margin(10, 10, 10, 10)
+    plot.title       = element_text(face = "bold", size = 13, hjust = 0.5, margin = margin(b = 6)),
+    legend.position  = "right",
+    
+    # Legend text & title
+    legend.text      = element_text(size = 11),       
+    legend.title     = element_text(size = 11),
+    
+    # Make the legend keys physically larger
+    legend.key.size  = unit(0.6, "cm"),                
+    legend.key.width = unit(0.6, "cm"),                
+    
+    # Space between legend items
+    legend.spacing.y = unit(0.3, "cm"),
   )
 
-ggsave("3-Figures/ca_facilities_asthma_map.png", width = 20, height = 20, dpi = 300)
+ggsave("3-Figures/ca_facilities_asthma_map.png",
+       width = 8, height = 8,   
+       dpi = 300)
