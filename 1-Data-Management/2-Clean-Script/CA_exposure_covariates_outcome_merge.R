@@ -12,6 +12,7 @@ CA_SES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_
 PLACES                <- as.data.table(read_csv("1-Data-Management/1-Dataset/PLACES__Census_Tract_Data_(GIS_Friendly_Format),_2020_release_20260422.csv"))
 CA_incar_rate         <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_incarceration_rate_tract.csv"))
 CA_ED_distance        <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_ED_distance.csv"))
+CA_housing            <- as.data.table(read_csv("1-Data-Management/1-Dataset/CA_housing.csv"))
 
 # Get the percentage uninsured data in CA from PLACES
 PLACES <- PLACES[, .(TractFIPS, ACCESS2_CrudePrev)]
@@ -20,7 +21,7 @@ PLACES <- PLACES[startsWith(GEOID, "06")]
 
 # Merge (left join)
 CA_CF_combine <- Reduce(function(x, y) merge(x, y, by.x = "GEOID", by.y = "GEOID", all.x = TRUE),
-                        list(CA_tract_nearCF, asthma_enviro, CA_HPSA_primary_care, CA_SES, PLACES, CA_incar_rate, CA_ED_distance))
+                        list(CA_tract_nearCF, asthma_enviro, CA_HPSA_primary_care, CA_SES, PLACES, CA_incar_rate, CA_ED_distance, CA_housing))
 
 
 # Replace NA with 0 in primary_care_HPSA
@@ -92,25 +93,6 @@ colSums(imprisonment_tract[, .(county_jail_tract, state_prison_tract,
 sum(CA_CF_combine$county_jail_tract == 1)
 sum(CA_CF_combine$state_prison_tract == 1)
 
-# Plot the population of county jail tracts
-hist(CA_CF_combine[county_jail_tract == 1,total_pop])
-
-# Plot the capacity of county jails
-CA_jail_2015_2017_capacity_classified <- read_csv("1-Data-Management/1-Dataset/CA_jail_2015_2017_capacity_classified.csv")
-setDT(CA_jail_2015_2017_capacity_classified)
-CA_jail_2015_2017_capacity_classified[, rate_capacity_2019 := as.numeric(rate_capacity_2019)]
-hist(CA_jail_2015_2017_capacity_classified[type == "County" & !is.na(rate_capacity_2019), rate_capacity_2019])
-
-# Make a scatter plot with jail capacity and census tract population
-plot_table <- CA_jail_2015_2017_capacity_classified[CA_jail_tract, on = "name"]
-plot_table[, rated_capacity_estimate := rowMeans(
-  cbind(rate_capacity_2019, rate_capacity_2013, rate_capacity_manual),
-  na.rm = TRUE
-)]
-length(unique(plot_table$GEOID))
-plot_table <- plot_table[, .(rated_capacity_estimate = sum(rated_capacity_estimate, na.rm = TRUE)), by = GEOID]
-plot_table <- plot_table[CA_SES, on = "GEOID", nomatch = NULL]
-plot(plot_table$total_pop,plot_table$rated_capacity_estimate)
 
 # Save CA_CF_combine
 fwrite(CA_CF_combine, here("1-Data-Management/1-Dataset/","CA_CF_MLR_ready.csv"))

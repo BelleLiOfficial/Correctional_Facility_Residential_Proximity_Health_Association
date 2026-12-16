@@ -1,0 +1,118 @@
+GEOID,total_pop,missing_vars
+06037265301,10657,"median_hh_income, pct_old_house"
+06031001602,9323,"pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037900803,9211,traffic_k
+06071025000,9053,traffic_k
+06037900605,8165,traffic_k
+06073003800,6604,"median_hh_income, pct_old_house"
+06095253000,6368,"pct_unemployment, median_hh_income, pct_old_house"
+06065043009,6215,traffic_k
+06037920338,6150,traffic_k
+06065981000,6013,"pct_unemployment, median_hh_income, pct_old_house, traffic_k"
+06057000401,5930,traffic_k
+06065043010,5838,traffic_k
+06113010310,5577,traffic_k
+06029004302,5472,"pct_unemployment, median_hh_income, pct_old_house"
+06037920200,5422,"pct_unemployment, median_hh_income, pct_old_house"
+06079011001,5398,traffic_k
+06065042717,5395,traffic_k
+06037901003,4972,"pct_unemployment, median_hh_income, pct_old_house, traffic_k"
+06065043248,4936,traffic_k
+06041110200,4896,traffic_k
+06013301000,4784,traffic_k
+06071012300,4603,"median_hh_income, pct_old_house"
+06045011400,4391,traffic_k
+06029006002,4356,"pct_unemployment, median_hh_income, pct_old_house, traffic_k"
+06029004601,4232,"pct_unemployment, median_hh_income, pct_old_house"
+06071980200,4115,"pct_unemployment, median_hh_income, pct_old_house"
+06025010101,4077,median_hh_income
+06037401901,4025,median_hh_income
+06031981800,3897,"pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06025012001,3776,traffic_k
+06037599000,3675,traffic_k
+06037115103,3498,median_hh_income
+06037189400,3497,traffic_k
+06037262601,3486,traffic_k
+06019007901,3449,"pct_unemployment, median_hh_income, pct_old_house"
+06073006300,3395,median_hh_income
+06079011400,3219,"pct_unemployment, median_hh_income, pct_old_house"
+06041122000,2816,"pct_unemployment, median_hh_income, pct_old_house, traffic_k"
+06013351101,2655,traffic_k
+06073018300,2590,traffic_k
+06109985202,2461,"pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06029004603,2386,"pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037574601,2225,"median_hh_income, pct_old_house"
+06037920119,2008,traffic_k
+06037402404,1939,median_hh_income
+06053014104,1917,"median_hh_income, pct_old_house"
+06065047201,1911,traffic_k
+06065047202,1799,traffic_k
+06037461902,1744,median_hh_income
+06037701100,1045,median_hh_income
+06073009901,804,"median_hh_income, traffic_k"
+06037403200,643,"median_hh_income, pct_old_house"
+06037920033,619,traffic_k
+06107004000,603,"median_hh_income, pct_old_house, traffic_k"
+06037599100,393,"median_hh_income, traffic_k"
+06073005500,258,"median_hh_income, pct_old_house"
+06037574700,143,"pct_unemployment, median_hh_income, pct_old_house"
+06059021813,100,"ACCESS2_CrudePrev, median_hh_income"
+06111980000,99,"median_hh_income, incarceration_rate, pct_old_house, traffic_k"
+06001981900,58,ACCESS2_CrudePrev
+06037575500,44,median_hh_income
+06053980000,42,"ACCESS2_CrudePrev, median_hh_income"
+06037980026,39,"ACCESS2_CrudePrev, median_hh_income, traffic_k"
+06037551600,31,"ACCESS2_CrudePrev, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06059980000,27,"ACCESS2_CrudePrev, median_hh_income, pct_old_house"
+06073006200,23,"median_hh_income, pct_old_house"
+06037980021,12,"ACCESS2_CrudePrev, median_hh_income"
+06037980033,12,"pct_unemployment, median_hh_income"
+06037504102,7,"ACCESS2_CrudePrev, median_hh_income"
+06083980100,6,"ACCESS2_CrudePrev, pct_unemployment, median_hh_income, incarceration_rate, traffic_k"
+06037980009,5,"ACCESS2_CrudePrev, median_hh_income"
+06001990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06013990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06015990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06017990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06023990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06037320000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980001,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980002,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980003,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980004,0,"pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980005,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980006,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980007,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980013,0,"pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980014,0,"pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980018,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980020,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980022,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980023,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980025,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037980028,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06037980030,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06037990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06037990200,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06037990300,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06041990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06045990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06053990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06059990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06061990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06065980004,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06071980100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06073009902,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06073990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06075980401,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06075990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06079990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06081984300,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, incarceration_rate, pct_old_house"
+06081990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06083980000,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house"
+06083990000,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06087990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06095980000,0,"ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, pct_old_house, traffic_k"
+06097990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06111990100,0,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"
+06037137000,,"asthma_ed_visit, ACCESS2_CrudePrev, pct_black, pct_unemployment, median_hh_income, quintile, cleanup_sites_log, incarceration_rate, pct_old_house, pm2.5, dieselpm, ozone_100, traffic_k"

@@ -7,7 +7,7 @@ setDT(CalEnviroScreen_4)
 setDT(CalEnviroScreen_3)
 
 # Select GEOID, Asthma ED visit rate, and air pollution indicators from CalEnviroScreen_4
-asthma_ed_visit <- CalEnviroScreen_4[, .(`Census Tract`, Asthma, `Diesel PM`, Ozone, PM2.5)]
+asthma_ed_visit <- CalEnviroScreen_4[, .(`Census Tract`, Asthma, `Diesel PM`, Ozone, PM2.5, Traffic)]
 
 # Select GEOID, Clean up site from CalEnviroScreen_3
 cleanup <- CalEnviroScreen_3[, .(`Census Tract`, `Cleanup Sites`)]
@@ -17,8 +17,8 @@ merge <- asthma_ed_visit[cleanup, on = .(`Census Tract`)]
 
 # Rename columns
 setnames(merge, 
-         old = c("Census Tract", "Asthma", "Diesel PM", "Ozone", "PM2.5", "Cleanup Sites"), 
-         new = c("GEOID", "asthma_ed_visit", "dieselpm", "ozone", "pm2.5", "cleanup_sites"))
+         old = c("Census Tract", "Asthma", "Diesel PM", "Ozone", "PM2.5", "Cleanup Sites", "Traffic"), 
+         new = c("GEOID", "asthma_ed_visit", "dieselpm", "ozone", "pm2.5", "cleanup_sites", "traffic"))
 
 # Convert GEOID to character first
 merge[, GEOID := as.character(GEOID)]

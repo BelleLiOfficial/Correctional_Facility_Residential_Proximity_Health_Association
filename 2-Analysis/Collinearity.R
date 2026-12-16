@@ -24,7 +24,8 @@ CA_CF_final[, cleanup_sites_log := log10(cleanup_sites+ 1)]
 # Define predictor variables
 predictors <- c("ACCESS2_CrudePrev", "pct_black", "unemployment_rate", "median_hh_income",
                 "POP_DENSITY", "HPSA", "cleanup_sites_log", "incarceration_rate",
-                "NEAR_DIST", "ozone_100", "pm2.5", "dieselpm", "asthma_ed_visi")
+                "NEAR_DIST", "ozone_100", "pm2.5", "dieselpm", "asthma_ed_visit", "traffic",
+                "housing_problem_percentage", "bad_house_percentage", "percent_old_house", "low_income_housing_tax_credit_qualified")
 
 # 1. Correlation matrices ----
 
@@ -33,18 +34,17 @@ ca_cor <- cor(CA_CF_final[, ..predictors], use = "complete.obs")
 print(round(ca_cor, 3))
 
 # 2. Visualize correlations ----
-png(here("3-Figures", "CA_correlation_matrix.png"), width = 1000, height = 1000, res = 130)
-corrplot(ca_cor, method = "color", type = "upper", 
-         addCoef.col = "black", number.cex = 0.7,
-         tl.col = "black", tl.srt = 45,
-         title = "California: Correlation Matrix",
-         mar = c(0,1,2,0))
+plot_ca_cor <- function() {
+  corrplot(ca_cor, method = "color", type = "upper",
+           order = "hclust", diag = FALSE,
+           addCoef.col = "black", number.cex = 0.55,
+           tl.col = "black", tl.cex = 0.7, tl.srt = 45,
+           title = "California: Correlation Matrix",
+           mar = c(0,0,2,0))
+}
+
+plot_ca_cor()   # shows on screen
+
+png(here("3-Figures", "CA_correlation_matrix.png"), width = 1400, height = 1400, res = 150)
+plot_ca_cor()
 dev.off()
-
-# 3. VIF (Variance Inflation Factors) ----
-# Run models and check VIF
-
-
-# 4. AIC (Akaike's An Information Criterion) ----
-# Run models and check AIC
-
