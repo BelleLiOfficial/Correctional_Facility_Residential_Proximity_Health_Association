@@ -31,10 +31,6 @@ CA_CF_final[, traffic_k := traffic / 1000]
 # ---- Create neighborhood matrix (it quantifies how close or connected geographic areas are)----
 prox <- c("near_jail_half","near_jail_one","near_jail_two",
           "near_prison_half","near_prison_one","near_prison_two")
-cov <- c("ACCESS2_CrudePrev", "pct_black", "pct_unemployment",
-         "median_hh_income", "urban_diy", "quintile", "HPSA",
-         "cleanup_sites_log", "incarceration_rate", "NEAR_DIST",
-         "pct_old_house")
 cov_air <- c("ACCESS2_CrudePrev", "pct_black", "pct_unemployment",
          "median_hh_income", "urban_diy", "quintile", "HPSA",
          "cleanup_sites_log", "incarceration_rate", "NEAR_DIST",
@@ -69,7 +65,7 @@ sf_dat[, idarea := .I]
 # ---- Besag Main Analysis ----
 # Test whether residual SD differs meaningfully across the six proximity models 
 resid_sd_table <- rbindlist(lapply(prox, function(px) {
-  fit <- lm(as.formula(paste("asthma_log ~", paste(c(px, cov), collapse = " + "))),
+  fit <- lm(as.formula(paste("asthma_log ~", paste(c(px, cov_air), collapse = " + "))),
             data = as.data.frame(sf_dat))
   list(proximity_var = px, resid_sd = sd(residuals(fit)))
 }))
@@ -196,7 +192,7 @@ results <- list()
 
 for (px in jail_prox) {
   formula <- as.formula(
-    paste("asthma_log ~", paste(c(px, cov), collapse = " + "),
+    paste("asthma_log ~", paste(c(px, cov_air), collapse = " + "),
           "+ f(idarea, model = 'besag', graph = g, hyper = prior, scale.model = TRUE)")
   )
   
@@ -244,7 +240,7 @@ results <- list()
 
 for (px in prison_prox) {
   formula <- as.formula(
-    paste("asthma_log ~", paste(c(px, cov), collapse = " + "),
+    paste("asthma_log ~", paste(c(px, cov_air), collapse = " + "),
           "+ f(idarea, model = 'besag', graph = g, hyper = prior, scale.model = TRUE)")
   )
   
@@ -287,14 +283,14 @@ coef_table_exclude_prison_tract[num_cols] <- lapply(
 # ---- Sensitivity Analysis 2: include both county jail and state prison proximity indicators simultaneously ----
 # Fit a plain OLS to get residual SD 
 ols_formula <- as.formula(
-  paste("asthma_log ~", paste(c("near_jail_half", "near_prison_half", cov), collapse = " + "))
+  paste("asthma_log ~", paste(c("near_jail_half", "near_prison_half", cov_air), collapse = " + "))
 )
 ols_fit <- lm(ols_formula, data = as.data.frame(sf_dat))
 resid_sd <- sd(residuals(ols_fit))
 
 # Define the prior 
 prior <- list(
-  prec = list(prior = "pc.prec", param = c(resid_sd / 0.31, 0.01))
+  prec = list(prior = "pc.prec", param = c(resid_sd, 0.01))
 )
 
 # Run besag models that loop through all buffer distances
@@ -311,7 +307,7 @@ for (dist_name in names(prox_list)) {
   vars <- prox_list[[dist_name]]
   
   formula <- as.formula(
-    paste("asthma_log ~", paste(c(vars, cov), collapse = " + "),
+    paste("asthma_log ~", paste(c(vars, cov_air), collapse = " + "),
           "+ f(idarea, model = 'besag', graph = g, hyper = prior, scale.model = TRUE)")
   )
   
@@ -361,7 +357,7 @@ for (px in exposures) {
   formula <- as.formula(
     paste(
       "asthma_log ~",
-      paste(c(px, cov), collapse = " + "),
+      paste(c(px, cov_air), collapse = " + "),
       "+ f(idarea, model = 'besag', graph = g, hyper = prior, scale.model = TRUE)"
     )
   )
@@ -405,8 +401,8 @@ print(coef_table_facility_tract)
 
 #------ Investigation on the excluded tracts---------
 
-# 1. Identify tracts excluded due to missing data
-required_vars <- c("asthma_ed_visit", prox, cov)
+# Identify tracts excluded due to missing data
+required_vars <- c("asthma_ed_visit", prox, cov_air)
 
 keep <- complete.cases(
   st_drop_geometry(sf_dat_full)[, required_vars]
@@ -416,13 +412,13 @@ excluded <- as.data.table(
   st_drop_geometry(sf_dat_full[!keep, ])
 )
 
-# 2. Identify missing variables for each excluded tract
+# Identify missing variables for each excluded tract
 excluded[, missing_vars := apply(
   is.na(.SD), 1,
   function(x) paste(required_vars[x], collapse = ", ")
 ), .SDcols = required_vars]
 
-# 3. List excluded tracts and their populations
+# List excluded tracts and their populations
 excluded_summary <- excluded[
   , .(GEOID, total_pop, missing_vars)
 ][order(-total_pop)]

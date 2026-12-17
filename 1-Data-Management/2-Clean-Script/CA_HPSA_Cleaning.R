@@ -15,12 +15,10 @@ CA_HPSA[, .N, by = GEOID][N > 1]
 # Look at the actual duplicate rows to understand why they're duplicated
 dupes <- CA_HPSA[GEOID %in% CA_HPSA[, .N, by = GEOID][N > 1, GEOID]]
 
-# Split by Discipline
-CA_HPSA_mental  <- CA_HPSA[Discipline == "Mental Health"]
+# Pick out primary care
 CA_HPSA_primary <- CA_HPSA[Discipline == "Primary Care"]
 
 # Save as separate CSVs
-fwrite(CA_HPSA_mental,  "1-Data-Management/1-Dataset/CA_HPSA_mental_health.csv")
 setnames(CA_HPSA_primary, "HPSA Score", "HPSA")
 fwrite(CA_HPSA_primary, "1-Data-Management/1-Dataset/Old_HPSA_primary_care.csv")
 
